@@ -200,6 +200,24 @@
     "label": "Internal infrastructure record",
     "url": null
    }
+  },
+  {
+   "id": "R-0012",
+   "date": "2026-11-20",
+   "title": "Fifteen Watts returns live on the website \u2014 E2 re-publish, hash verified",
+   "series": "site-presence",
+   "outcome": "SHIPPED",
+   "summary": "The essay Fifteen Watts (E2) returned live on the website under the approved drip sequence: held back on Nov 17 with its text and hash frozen, it re-published on Nov 20 after the frozen hash verified against the staged text (sha256 of the stripped essay markdown, first 8: 79196a4c; the text itself untouched). One push carried 3 files \u2014 the essay page, the essays index, and the sitemap \u2014 as website commit e47487ce, and the post-publish check battery passed with the page live.",
+   "counts": {
+    "files": 3
+   },
+   "hashes": {
+    "essay": "79196a4c"
+   },
+   "source": {
+    "label": "Live essay page",
+    "url": "https://seshstack.com/essays/fifteen-watts"
+   }
   }
  ]
 }
