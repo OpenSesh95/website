@@ -11,11 +11,11 @@ const ageText=ms=>{if(!isFinite(ms))return"AWAITING FEED";const s=ms/1e3;return 
 /* panelState — the control's thresholds, verbatim in spirit:
    cadence = feed.cadence_s || 300; >2x red, >1x amber, else ok. */
 function panelState(feed){
-  if(!feed)return{level:"awaiting",ageText:"AWAITING FEED",frac:0};
+  if(!feed)return{level:"awaiting",ageText:"AWAITING FEED",frac:0,cadS:300};
   const status=String(feed.status||"").toLowerCase();
-  const ms=ageMs(feed.as_of);const cad=Math.max(1,Number(feed.cadence_s)||300)*1000;
-  if(status.includes("await"))return{level:"awaiting",ageText:ageText(ms),frac:0};
-  if(status&&status!=="ok")return{level:"down",ageText:"FEED DOWN · "+ageText(ms),frac:1};
+  const ms=ageMs(feed.as_of);const cadS=Math.max(1,Number(feed.cadence_s)||300);const cad=cadS*1000;
+  if(status.includes("await"))return{level:"awaiting",ageText:ageText(ms),frac:0,cadS};
+  if(status&&status!=="ok")return{level:"down",ageText:"FEED DOWN · "+ageText(ms),frac:1,cadS};
   const level=ms>cad*2?"stale-red":ms>cad?"stale-amber":"ok";
   return{level,ageText:ageText(ms),frac:Math.min(1,ms/cad),cadS:cad/1000};
 }
@@ -56,11 +56,11 @@ function spriteInner(state,uniform){
 }
 function ringSVG(feed,size){
   const s=panelState(feed);const r=(size/2)-3;const c=2*Math.PI*r;const col=LVL_COLOR[s.level];
-  const fill=s.level==="awaiting"?0:Math.max(.04,s.frac);
-  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="ring">
+  const fill=s.level==="awaiting"?0:Math.max(.04,s.frac);const breath=matchMedia("(prefers-reduced-motion: reduce)").matches?"":"animation:ringBreath "+Math.max(1,s.cadS||300)+"s ease-in-out infinite";
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="ring" data-as-of="${esc(feed&&feed.as_of||"")}" data-cad-s="${s.cadS||300}" style="--breath-duration:${Math.max(1,s.cadS||300)}s">
    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#1d2a44" stroke-width="2.5"/>
    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="butt"
-     stroke-dasharray="${(fill*c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/></svg>`;
+     stroke-dasharray="${(fill*c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})" style="${breath}"/></svg>`;
 }
 /* --- session heat strip: accumulates per read, labelled session --- */
 const HEAT={};let heatN=0;
@@ -72,8 +72,9 @@ function heatHTML(v){return v.feeds.map(f=>{const cells=(HEAT[f.id]||[]).map(lv=
   return `<div class="heatrow"><span>${esc(f.id)}</span><div class="heatcells">${cells}</div></div>`;}).join("");}
 /* --- BLUF + ticker models --- */
 function worstFeed(v){ /* F5: awaiting never counts as worst */
-  const rank={down:0,"stale-red":1,"stale-amber":2,ok:3,awaiting:4};
-  return v.feeds.reduce((a,f)=>rank[panelState(f).level]<rank[panelState(a).level]?f:a,v.feeds[0]);
+  const rank={down:0,"stale-red":1,"stale-amber":2,ok:3};
+  const eligible=v.feeds.filter(f=>panelState(f).level!=="awaiting");
+  return eligible.reduce((a,f)=>rank[panelState(f).level]<rank[panelState(a).level]?f:a,eligible[0]||v.feeds[0]);
 }
 function blufLine(v){
   const F=v.feeds;const ok=F.filter(f=>panelState(f).level==="ok").length;
@@ -102,22 +103,26 @@ const Deck={last:null,failIn:60,everLoaded:false,lastError:"",
         snapshot's own relative staleness pattern is what the deck shows. */
      const shift=Date.now()-Date.parse(v.generated_at);
      if(isFinite(shift)){v.generated_at=new Date(Date.parse(v.generated_at)+shift).toISOString();
-       (v.feeds||[]).forEach(f=>{if(f.as_of)f.as_of=new Date(Date.parse(f.as_of)+shift).toISOString();});}
-     Deck.last=v;Deck.everLoaded=true;Deck.failIn=60;Deck.lastError="";heatPush(v);return{ok:true,v};}
+       (v.feeds||[]).forEach(f=>{if(f.as_of)f.as_of=new Date(Date.parse(f.as_of)+shift).toISOString();});}Deck.last=v;Deck.everLoaded=true;Deck.failIn=60;Deck.lastError="";heatPush(v);return{ok:true,v};}
    catch(e){clearTimeout(to);Deck.lastError=String(e&&e.name==="AbortError"?"read timed out (15s)":e);heatFail(Deck.last);return{ok:false,v:Deck.last};}
  },
  start(url,onData,onFail){let busy=false;
+   let nextRetry=Date.now()+60000;
    const tick=async()=>{if(busy)return;busy=true;
      try{const r=await Deck.read(url);
+       Deck.failIn=60;
        if(r.ok&&r.v){try{onData(r.v);}catch(e){Deck.lastError="render: "+e;onFail&&onFail(Deck.failIn,true);}}
        else onFail&&onFail(Deck.failIn,!!r.v);}
-     finally{busy=false;} /* F2: the loop can never freeze on a render throw */
+     finally{busy=false;nextRetry=Date.now()+60000;Deck.failIn=60;setTimeout(tick,60000);} /* F2: the loop can never freeze on a render throw */
    };
-   tick();setInterval(tick,60000);
-   setInterval(()=>{if(Deck.failIn>1)Deck.failIn--; /* F1: live 1s countdown */
+   tick();
+   setInterval(()=>{Deck.failIn=Math.max(0,Math.ceil((nextRetry-Date.now())/1000)); /* F1: countdown follows the retry deadline */
      const b=document.getElementById("failbar");
      if(b&&!b.hidden)b.textContent=Deck.everLoaded?("READ FAILED · last-good data shown greyed · retrying in "+Deck.failIn+"s"+(Deck.lastError?" · "+Deck.lastError:"")):"NO DATA YET · first read has not landed · retrying in "+Deck.failIn+"s"+(Deck.lastError?" · "+Deck.lastError:"");},1000);}
 };
+/* Cadence-bound client motion: age fraction advances each second; breath duration follows cadS. */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const style=document.createElement('style');style.textContent='@keyframes ringBreath{0%,100%{opacity:.72}50%{opacity:1}}';document.head.append(style);}
+setInterval(()=>{document.querySelectorAll('svg.ring[data-as-of]').forEach(svg=>{const cad=Math.max(1,Number(svg.dataset.cadS)||300);const age=Math.max(0,Date.now()-Date.parse(svg.dataset.asOf));const frac=Math.min(1,age/(cad*1000));const arc=svg.querySelectorAll('circle')[1];if(arc){const r=Number(arc.getAttribute('r'));const c=2*Math.PI*r;const status=svg.closest('[class*="awaiting"]');arc.setAttribute('stroke-dasharray',(status?'0':Math.max(.04,frac)*c).toFixed(1)+' '+c.toFixed(1));}});},1000);
 window.Deck=Deck;window.panelState=panelState;window.leadValue=leadValue;window.spriteSVG=spriteSVG;
 window.stateOf=stateOf;window.ringSVG=ringSVG;window.heatHTML=heatHTML;window.blufLine=blufLine;
 window.tickerItems=tickerItems;window.esc=esc;window.ageText=ageText;window.ageMs=ageMs;window.LVL_COLOR=LVL_COLOR;
