@@ -1,0 +1,1633 @@
+{
+ "generated_at": "2026-11-30T05:20:44+00:00",
+ "surface": "dragnet-monitor",
+ "feeds": [
+  {
+   "id": "markets",
+   "label": "Markets \u2014 Yahoo chart API (unofficial)",
+   "class": "keyless-unofficial (fragile) \u2014 query2 host, 300s cadence; soak CLEAN 2026-11-27 (4 samples/~19 min, all ok) after Stooq 404 + query1 404 + CNBC 403 from the box",
+   "as_of": "2026-11-30T05:15:56+00:00",
+   "cadence_s": 300,
+   "status": "ok",
+   "items": [
+    {
+     "symbol": "^GSPC",
+     "price": 7297.49,
+     "prev_close": 7182.78,
+     "currency": "USD",
+     "as_of_market": 1795804719,
+     "history": [
+      7297.49,
+      7297.49
+     ]
+    },
+    {
+     "symbol": "^DJI",
+     "price": 50774.94,
+     "prev_close": 50182.9,
+     "currency": "USD",
+     "as_of_market": 1795804725,
+     "history": [
+      50774.94,
+      50774.94
+     ]
+    },
+    {
+     "symbol": "^IXIC",
+     "price": 24129.5,
+     "prev_close": 23585.8,
+     "currency": "USD",
+     "as_of_market": 1795806959,
+     "history": [
+      24129.5,
+      24129.5
+     ]
+    },
+    {
+     "symbol": "^VIX",
+     "price": 23.81,
+     "prev_close": 26.8,
+     "currency": "USD",
+     "as_of_market": 1795803300,
+     "history": [
+      23.81,
+      23.81
+     ]
+    },
+    {
+     "symbol": "BZ=F",
+     "price": 91.85,
+     "prev_close": 90.84,
+     "currency": "USD",
+     "as_of_market": 1796014968,
+     "history": [
+      91.87,
+      91.85
+     ]
+    },
+    {
+     "symbol": "GC=F",
+     "price": 3702.2,
+     "prev_close": 3668.5,
+     "currency": "USD",
+     "as_of_market": 1796015145,
+     "history": [
+      3702.0,
+      3702.2
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "id": "seismic",
+   "label": "Seismic \u2014 USGS M4.5+ (24h)",
+   "class": "keyless-free",
+   "as_of": "2026-11-30T05:19:58+00:00",
+   "cadence_s": 60,
+   "status": "ok",
+   "items": [
+    {
+     "title": "M 4.8 - 272 km ESE of Attu Station, Alaska",
+     "mag": 4.8,
+     "lat": 51.5943,
+     "lon": 176.6219,
+     "time": 1796014515285,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uef2"
+    },
+    {
+     "title": "M 4.7 - 292 km ESE of Attu Station, Alaska",
+     "mag": 4.7,
+     "lat": 51.9398,
+     "lon": 177.2183,
+     "time": 1796013362768,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueey"
+    },
+    {
+     "title": "M 4.5 - 281 km ESE of Attu Station, Alaska",
+     "mag": 4.5,
+     "lat": 51.746,
+     "lon": 176.903,
+     "time": 1796012905470,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrkfzu"
+    },
+    {
+     "title": "M 4.6 - 15 km S of Karluk, Alaska",
+     "mag": 4.6,
+     "lat": 57.427,
+     "lon": -154.488,
+     "time": 1796010719416,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrjakc"
+    },
+    {
+     "title": "M 4.8 - 293 km ESE of Attu Station, Alaska",
+     "mag": 4.8,
+     "lat": 52.1443,
+     "lon": 177.3519,
+     "time": 1796010437933,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueem"
+    },
+    {
+     "title": "M 5.6 - 287 km ESE of Attu Station, Alaska",
+     "mag": 5.6,
+     "lat": 51.7667,
+     "lon": 177.0082,
+     "time": 1796009707213,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueee"
+    },
+    {
+     "title": "M 4.6 - 280 km ESE of Attu Station, Alaska",
+     "mag": 4.6,
+     "lat": 51.7895,
+     "lon": 176.9232,
+     "time": 1796009082679,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueej"
+    },
+    {
+     "title": "M 5.4 - 284 km ESE of Attu Station, Alaska",
+     "mag": 5.4,
+     "lat": 51.5397,
+     "lon": 176.7658,
+     "time": 1796008691468,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueea"
+    },
+    {
+     "title": "M 6.0 - 287 km ESE of Attu Station, Alaska",
+     "mag": 6,
+     "lat": 51.9239,
+     "lon": 177.1265,
+     "time": 1796008370907,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee7"
+    },
+    {
+     "title": "M 7.4 - 295 km ESE of Attu Station, Alaska",
+     "mag": 7.4,
+     "lat": 51.7693,
+     "lon": 177.1494,
+     "time": 1796008061480,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee5"
+    },
+    {
+     "title": "M 5.1 - 78 km NNW of Thang, India",
+     "mag": 5.1,
+     "lat": 35.598,
+     "lon": 76.535,
+     "time": 1796006910339,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee1"
+    },
+    {
+     "title": "M 5.0 - 104 km ENE of Georgetown, Saint Helena",
+     "mag": 5,
+     "lat": -7.6218,
+     "lon": -13.5129,
+     "time": 1795988899702,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ued7"
+    },
+    {
+     "title": "M 5.2 - 173 km NW of Sola, Vanuatu",
+     "mag": 5.2,
+     "lat": -12.8423,
+     "lon": 166.345,
+     "time": 1795984147811,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uecw"
+    },
+    {
+     "title": "M 4.6 - 5 km SSW of Bayano, Panama",
+     "mag": 4.6,
+     "lat": 7.5906,
+     "lon": -80.3943,
+     "time": 1795980762642,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueci"
+    },
+    {
+     "title": "M 4.5 - 61 km NNW of Yelizovo, Russia",
+     "mag": 4.5,
+     "lat": 53.6988,
+     "lon": 158.034,
+     "time": 1795971877471,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uec7"
+    },
+    {
+     "title": "M 4.5 - 70 km WSW of Modisi, Indonesia",
+     "mag": 4.5,
+     "lat": 0.1226,
+     "lon": 123.8897,
+     "time": 1795965542767,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uebr"
+    },
+    {
+     "title": "M 4.6 - 59 km NE of Lae, Papua New Guinea",
+     "mag": 4.6,
+     "lat": -6.3175,
+     "lon": 147.3531,
+     "time": 1795941497301,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueaf"
+    },
+    {
+     "title": "M 5.3 - central Mid-Atlantic Ridge",
+     "mag": 5.3,
+     "lat": 8.2395,
+     "lon": -39.5199,
+     "time": 1795937699746,
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uea9"
+    }
+   ],
+   "n": 18
+  },
+  {
+   "id": "hazards_gdacs",
+   "label": "Hazards \u2014 GDACS",
+   "class": "keyless-free",
+   "as_of": "2026-11-30T05:10:54+00:00",
+   "cadence_s": 900,
+   "status": "ok",
+   "items": [
+    {
+     "title": "Drought in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
+     "alert": "Orange",
+     "lat": 7.036,
+     "lon": -66.243,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1023877&episodeid=15&eventtype=DR"
+    },
+    {
+     "title": "Drought in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador, United States",
+     "alert": "Orange",
+     "lat": 18.296,
+     "lon": -95.161,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1027449&episodeid=15&eventtype=DR"
+    },
+    {
+     "title": "Drought in Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Eritrea, Ethiopia, Kenya, Rwanda, Sudan, South Sudan, Chad, Tanzania, Uganda",
+     "alert": "Orange",
+     "lat": 6.5,
+     "lon": 39.5,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1027450&episodeid=14&eventtype=DR"
+    },
+    {
+     "title": "Drought in Albania, Austria, Bosnia  and  Herzegovina, Belgium, Bulgaria, Belarus, Switzerland, Czech Republic, Germany, Denmark, Spain, France, Croatia, Hungary, Ireland, Italy, Liechtenstein, Luxembourg, Montenegro, Poland, Romania, Serbia, Sweden, Slovenia, Slovakia, Ukraine, ",
+     "alert": "Orange",
+     "lat": 47.431,
+     "lon": 14.216,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1018332&episodeid=28&eventtype=DR"
+    },
+    {
+     "title": "Tropical Cyclone MURASU-26",
+     "alert": "Red",
+     "lat": 15.8,
+     "lon": 80.2,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1001346&episodeid=10&eventtype=TC"
+    },
+    {
+     "title": "Tropical Cyclone ARNAB-26",
+     "alert": "Red",
+     "lat": 16.4,
+     "lon": 81.8,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1001345&episodeid=10&eventtype=TC"
+    },
+    {
+     "title": "Tropical Cyclone CHAMPI-26",
+     "alert": "Red",
+     "lat": 31.2,
+     "lon": 127.4,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1001338&episodeid=46&eventtype=TC"
+    },
+    {
+     "title": "Earthquake in China",
+     "alert": "Orange",
+     "lat": 32.3805,
+     "lon": 93.7797,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1573141&episodeid=1741837&eventtype=EQ"
+    },
+    {
+     "title": "Tropical Cyclone SIMON-26",
+     "alert": "Orange",
+     "lat": 21.5,
+     "lon": -110.3,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1001335&episodeid=38&eventtype=TC"
+    },
+    {
+     "title": "Tropical Cyclone ISAIAS-26",
+     "alert": "Orange",
+     "lat": 37.5,
+     "lon": -84.0,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1001334&episodeid=20&eventtype=TC"
+    },
+    {
+     "title": "Eruption  Kanlaon",
+     "alert": "Orange",
+     "lat": 10.412,
+     "lon": 123.132,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1000152&episodeid=1&eventtype=VO"
+    },
+    {
+     "title": "Earthquake in Panama",
+     "alert": "Orange",
+     "lat": 7.5868,
+     "lon": -80.769,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1570339&episodeid=1738684&eventtype=EQ"
+    },
+    {
+     "title": "Eruption  Taal",
+     "alert": "Orange",
+     "lat": 14.0106,
+     "lon": 120.9975,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1000151&episodeid=1&eventtype=VO"
+    },
+    {
+     "title": "Earthquake in Vanuatu",
+     "alert": "Orange",
+     "lat": -15.5411,
+     "lon": 168.1889,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1570077&episodeid=1738390&eventtype=EQ"
+    },
+    {
+     "title": "Flood in India",
+     "alert": "Orange",
+     "lat": 11.3324,
+     "lon": 78.6099,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1104121&episodeid=22&eventtype=FL"
+    },
+    {
+     "title": "Tropical Cyclone POLO-26",
+     "alert": "Red",
+     "lat": 30.5,
+     "lon": -108.0,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1001325&episodeid=38&eventtype=TC"
+    },
+    {
+     "title": "Drought in Burundi, Democratic Republic of Congo, Kenya, Rwanda, Tanzania, Uganda",
+     "alert": "Orange",
+     "lat": -1.214,
+     "lon": 32.075,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1027465&episodeid=9&eventtype=DR"
+    },
+    {
+     "title": "Flood in China",
+     "alert": "Orange",
+     "lat": 31.2958,
+     "lon": 108.4812,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1104081&episodeid=20&eventtype=FL"
+    },
+    {
+     "title": "Tropical Cyclone ONE-26",
+     "alert": "Orange",
+     "lat": 18.1,
+     "lon": 83.7,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1001326&episodeid=6&eventtype=TC"
+    },
+    {
+     "title": "Eruption  Krakatau",
+     "alert": "Orange",
+     "lat": -6.1009,
+     "lon": 105.4233,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1000148&episodeid=2&eventtype=VO"
+    },
+    {
+     "title": "Tropical Cyclone SAUDEL-26",
+     "alert": "Orange",
+     "lat": 23.8,
+     "lon": 117.4,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1001305&episodeid=47&eventtype=TC"
+    },
+    {
+     "title": "Flood in Nepal",
+     "alert": "Red",
+     "lat": 27.2953,
+     "lon": 85.3649,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1104124&episodeid=1&eventtype=FL"
+    },
+    {
+     "title": "Earthquake in China",
+     "alert": "Orange",
+     "lat": 29.2752,
+     "lon": 105.229,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1562260&episodeid=1729706&eventtype=EQ"
+    },
+    {
+     "title": "Flood in China",
+     "alert": "Orange",
+     "lat": 25.0767,
+     "lon": 117.0123,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1104123&episodeid=4&eventtype=FL"
+    },
+    {
+     "title": "Forest fires in Serbia",
+     "alert": "Orange",
+     "lat": 44.8678,
+     "lon": 21.1671,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1030252&episodeid=40&eventtype=WF"
+    },
+    {
+     "title": "Forest fires in Spain",
+     "alert": "Orange",
+     "lat": 42.4725,
+     "lon": -0.7181,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1030410&episodeid=23&eventtype=WF"
+    },
+    {
+     "title": "Forest fires in Belgium",
+     "alert": "Orange",
+     "lat": 50.5262,
+     "lon": 6.0772,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1030534&episodeid=5&eventtype=WF"
+    },
+    {
+     "title": "Earthquake in Indonesia",
+     "alert": "Red",
+     "lat": -8.3101,
+     "lon": 121.3517,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1558059&episodeid=1725109&eventtype=EQ"
+    },
+    {
+     "title": "Earthquake in Colombia",
+     "alert": "Red",
+     "lat": 4.8436,
+     "lon": -76.2422,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1557236&episodeid=1724218&eventtype=EQ"
+    },
+    {
+     "title": "Tropical Cyclone DOLPHIN-26",
+     "alert": "Orange",
+     "lat": 27.9,
+     "lon": 120.6,
+     "url": "https://www.gdacs.org/report.aspx?eventid=1001297&episodeid=55&eventtype=TC"
+    }
+   ],
+   "n": 30
+  },
+  {
+   "id": "hazards_eonet",
+   "label": "Natural events \u2014 NASA EONET",
+   "class": "keyless-free",
+   "as_of": "2026-11-30T05:10:54+00:00",
+   "cadence_s": 900,
+   "status": "ok",
+   "items": [
+    {
+     "title": "Wildfire Little Ridge, Highland, Virginia",
+     "category": "Wildfires",
+     "lat": 38.313617,
+     "lon": -79.791367,
+     "date": "2026-11-21T23:15:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-VAVAF-260139"
+    },
+    {
+     "title": "Wildfire White Oak Flat, Alleghany, Virginia",
+     "category": "Wildfires",
+     "lat": 37.8422,
+     "lon": -79.862117,
+     "date": "2026-11-20T13:16:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-VAVAF-260136"
+    },
+    {
+     "title": "Wildfire Greene - Caney Creek Lane, Greene, Tennessee",
+     "category": "Wildfires",
+     "lat": 36.36301667,
+     "lon": -82.7985,
+     "date": "2026-11-18T14:11:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-TNTNS-261114"
+    },
+    {
+     "title": "Prescribed Fire 2027 TXTMR HFR RX, Matagorda, Texas",
+     "category": "Wildfires",
+     "lat": 28.762433,
+     "lon": -95.80795,
+     "date": "2026-11-18T09:44:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-TXHGR-000422"
+    },
+    {
+     "title": "Prescribed Fire OAK Compartment 29 RX, Bibb, Alabama",
+     "category": "Wildfires",
+     "lat": 32.945935,
+     "lon": -87.347136,
+     "date": "2026-11-18T09:18:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-ALALF-000534"
+    },
+    {
+     "title": "Prescribed Fire rx-Lapham Good Oak 2026, Waukesha, Wisconsin",
+     "category": "Wildfires",
+     "lat": 43.0403647,
+     "lon": -88.3992015,
+     "date": "2026-11-18T08:47:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-WIWIS-RX3524"
+    },
+    {
+     "title": "Prescribed Fire STEELY MILL RX, El Dorado, California",
+     "category": "Wildfires",
+     "lat": 38.619383,
+     "lon": -120.50025,
+     "date": "2026-11-16T11:32:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-CAENF-035548"
+    },
+    {
+     "title": "Prescribed Fire RX D7 Second Skinny Landings, Mineral, Montana",
+     "category": "Wildfires",
+     "lat": 47.122717,
+     "lon": -114.752017,
+     "date": "2026-11-16T09:41:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-MTLNF-260581"
+    },
+    {
+     "title": "Prescribed Fire Elk/Clark Piles RX, Coconino, Arizona",
+     "category": "Wildfires",
+     "lat": 35.050444,
+     "lon": -111.578139,
+     "date": "2026-11-16T09:06:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001646"
+    },
+    {
+     "title": "Wildfire Range 47, Forrest, Mississippi",
+     "category": "Wildfires",
+     "lat": 31.099822,
+     "lon": -89.159329,
+     "date": "2026-11-13T15:18:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000723"
+    },
+    {
+     "title": "Wildfire 201W, Perry, Mississippi",
+     "category": "Wildfires",
+     "lat": 31.119783,
+     "lon": -89.079783,
+     "date": "2026-11-13T13:31:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000720"
+    },
+    {
+     "title": "Prescribed Fire rx-Northern Scuppernong, Waukesha, Wisconsin",
+     "category": "Wildfires",
+     "lat": 42.9241779,
+     "lon": -88.4829256,
+     "date": "2026-11-13T10:30:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-WIWIS-RX3504"
+    },
+    {
+     "title": "Prescribed Fire 3R RX - KRUMM MP, Stevens, Washington",
+     "category": "Wildfires",
+     "lat": 48.402056,
+     "lon": -117.533129,
+     "date": "2026-11-12T11:59:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-WACOF-002229"
+    },
+    {
+     "title": "Prescribed Fire Holly Springs 119-1 &amp; 84-2 RX, Lafayette, Mississippi",
+     "category": "Wildfires",
+     "lat": 34.49329,
+     "lon": -89.421184,
+     "date": "2026-11-12T09:20:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000714"
+    },
+    {
+     "title": "Wildfire Red Hill, Perry, Mississippi",
+     "category": "Wildfires",
+     "lat": 31.130069,
+     "lon": -89.063853,
+     "date": "2026-11-12T00:22:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000713"
+    },
+    {
+     "title": "Prescribed Fire Bienville CPT 29 Sub 2 RX, Scott, Mississippi",
+     "category": "Wildfires",
+     "lat": 32.425,
+     "lon": -89.5974,
+     "date": "2026-11-11T09:57:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000709"
+    },
+    {
+     "title": "Prescribed Fire TSK Compartment 6 RX, Macon, Alabama",
+     "category": "Wildfires",
+     "lat": 32.446972,
+     "lon": -85.653222,
+     "date": "2026-11-11T08:18:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-ALALF-000525"
+    },
+    {
+     "title": "Prescribed Fire Strawberry RX, Wasatch, Utah",
+     "category": "Wildfires",
+     "lat": 40.31,
+     "lon": -111.2668,
+     "date": "2026-11-10T17:06:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-UTUWF-200865"
+    },
+    {
+     "title": "Prescribed Fire Compartment 170 RX, Greene, Georgia",
+     "category": "Wildfires",
+     "lat": 33.747313,
+     "lon": -83.259363,
+     "date": "2026-11-09T16:30:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-GACHF-260217"
+    },
+    {
+     "title": "Prescribed Fire 3R RX - ROCKY MP, Stevens, Washington",
+     "category": "Wildfires",
+     "lat": 48.387611,
+     "lon": -117.618779,
+     "date": "2026-11-09T11:50:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-WACOF-002230"
+    },
+    {
+     "title": "Wildfire FOOT CREEK, Johnson, Wyoming",
+     "category": "Wildfires",
+     "lat": 44.318717,
+     "lon": -106.93255,
+     "date": "2026-11-05T16:11:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-WYBHF-000401"
+    },
+    {
+     "title": "Prescribed Fire Cold Springs RX, Wasatch, Utah",
+     "category": "Wildfires",
+     "lat": 40.511329,
+     "lon": -110.943493,
+     "date": "2026-11-03T10:48:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-UTUWF-200860"
+    },
+    {
+     "title": "Wildfire Wild River, Coos, New Hampshire",
+     "category": "Wildfires",
+     "lat": 44.330583,
+     "lon": -71.031283,
+     "date": "2026-11-02T07:58:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-NHWMF-000182"
+    },
+    {
+     "title": "Prescribed Fire Dry Lake Hills Piles RX, Coconino, Arizona",
+     "category": "Wildfires",
+     "lat": 35.266667,
+     "lon": -111.616667,
+     "date": "2026-10-30T10:13:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001612"
+    },
+    {
+     "title": "Iceberg B22K",
+     "category": "Sea and Lake Ice",
+     "lat": -69.76,
+     "lon": 163.35,
+     "date": "2026-10-30T00:00:00Z",
+     "url": "https://usicecenter.gov/pub/Iceberg_Tabular.csv"
+    },
+    {
+     "title": "Prescribed Fire McCarty Piles RX, Coconino, Arizona",
+     "category": "Wildfires",
+     "lat": 34.513944,
+     "lon": -111.262694,
+     "date": "2026-10-29T12:16:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001609"
+    },
+    {
+     "title": "Prescribed Fire Freidland-Chimney Piles RX, Coconino, Arizona",
+     "category": "Wildfires",
+     "lat": 35.283333,
+     "lon": -111.666667,
+     "date": "2026-10-29T11:37:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-AZCOF-001608"
+    },
+    {
+     "title": "Prescribed Fire TON RX - BAILEY LOST HP, Okanogan, Washington",
+     "category": "Wildfires",
+     "lat": 48.532726,
+     "lon": -119.055205,
+     "date": "2026-10-29T11:08:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-WACOF-002153"
+    },
+    {
+     "title": "Wildfire South Tank Trail, Perry, Mississippi",
+     "category": "Wildfires",
+     "lat": 31.085833,
+     "lon": -89.097783,
+     "date": "2026-10-28T18:02:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-MSMNF-000680"
+    },
+    {
+     "title": "Prescribed Fire 3R RX - DRUMMOND MP, Stevens, Washington",
+     "category": "Wildfires",
+     "lat": 48.402056,
+     "lon": -117.533129,
+     "date": "2026-10-28T11:42:00Z",
+     "url": "https://irwin.doi.gov/observer/incidents/2026-WACOF-002228"
+    }
+   ],
+   "n": 30
+  },
+  {
+   "id": "events_gdelt",
+   "label": "News events \u2014 GDELT 2.0 (top by mentions)",
+   "class": "keyless-free",
+   "as_of": "2026-11-30T05:10:54+00:00",
+   "cadence_s": 900,
+   "status": "ok",
+   "items": [
+    {
+     "title": "New Delhi, Delhi, India",
+     "country": "IN",
+     "goldstein": 3.0,
+     "mentions": 30,
+     "tone": 3.51383646131365,
+     "lat": 28.6,
+     "lon": 77.2,
+     "url": "http://www.bruneinews.net/news/279474167/19th-municipalika-2026-gains-strong-government-and-industry-support-bringing-india-urban-ecosystem-together"
+    },
+    {
+     "title": "Australia",
+     "country": "AS",
+     "goldstein": -0.4,
+     "mentions": 30,
+     "tone": -4.01002506265664,
+     "lat": -25.0,
+     "lon": 135.0,
+     "url": "https://www.macleayargus.com.au/story/9400209/ex-premier-warned-cfmeu-would-blow-up-project-budgets/"
+    },
+    {
+     "title": "Houston, Texas, United States",
+     "country": "US",
+     "goldstein": -10.0,
+     "mentions": 26,
+     "tone": -0.546851057309223,
+     "lat": 29.7633,
+     "lon": -95.3633,
+     "url": "http://www.heraldglobe.com/news/279474166/warriors-g-stephen-curry-oblique-targeting-return-dec-7-or-10"
+    },
+    {
+     "title": "Pilbara, Western Australia, Australia",
+     "country": "AS",
+     "goldstein": 6.4,
+     "mentions": 24,
+     "tone": 2.4,
+     "lat": -21.25,
+     "lon": 118.3,
+     "url": "https://www.smh.com.au/national/western-australia/wa-poised-to-spark-a-green-iron-boom-but-not-in-the-pilbara-20261130-p61iip.html"
+    },
+    {
+     "title": "Utah, United States",
+     "country": "US",
+     "goldstein": 2.8,
+     "mentions": 24,
+     "tone": -0.59371887450199,
+     "lat": 40.1135,
+     "lon": -111.854,
+     "url": "https://www.953thescore.com/2026/11/29/warriors-g-stephen-curry-oblique-targeting-return-dec-7-or-10/"
+    },
+    {
+     "title": "China",
+     "country": "CH",
+     "goldstein": -5.0,
+     "mentions": 21,
+     "tone": 2.4,
+     "lat": 35.0,
+     "lon": 105.0,
+     "url": "https://www.smh.com.au/national/western-australia/wa-poised-to-spark-a-green-iron-boom-but-not-in-the-pilbara-20261130-p61iip.html"
+    },
+    {
+     "title": "Allahabad, Uttar Pradesh, India",
+     "country": "IN",
+     "goldstein": 0.0,
+     "mentions": 20,
+     "tone": -7.22234761020155,
+     "lat": 25.45,
+     "lon": 81.85,
+     "url": "http://www.bignewsnetwork.com/news/279474161/allahabad-high-court-to-hear-appeals-against-death-sentence-in-meerut-blue-drum-murder-case"
+    },
+    {
+     "title": "Allahabad, Uttar Pradesh, India",
+     "country": "IN",
+     "goldstein": -2.0,
+     "mentions": 20,
+     "tone": -7.22234761020155,
+     "lat": 25.45,
+     "lon": 81.85,
+     "url": "http://www.bignewsnetwork.com/news/279474161/allahabad-high-court-to-hear-appeals-against-death-sentence-in-meerut-blue-drum-murder-case"
+    },
+    {
+     "title": "Allahabad, Uttar Pradesh, India",
+     "country": "IN",
+     "goldstein": -5.0,
+     "mentions": 20,
+     "tone": -7.22234761020155,
+     "lat": 25.45,
+     "lon": 81.85,
+     "url": "http://www.bignewsnetwork.com/news/279474161/allahabad-high-court-to-hear-appeals-against-death-sentence-in-meerut-blue-drum-murder-case"
+    },
+    {
+     "title": "Wellington, New Zealand (general), New Zealand",
+     "country": "NZ",
+     "goldstein": 1.9,
+     "mentions": 20,
+     "tone": 2.60869565217391,
+     "lat": -41.3,
+     "lon": 174.783,
+     "url": "https://www.nzherald.co.nz/nz/politics/coalition-negotiations-where-in-the-world-is-winston-peters/PJTCHM2SKVEZBOJGVPCIDKVR24/"
+    },
+    {
+     "title": "France",
+     "country": "FR",
+     "goldstein": 5.0,
+     "mentions": 20,
+     "tone": 3.5876993166287,
+     "lat": 46.0,
+     "lon": 2.0,
+     "url": "https://www.thedailymeal.com/2326669/chocolate-cookies-worth-hunting-down-trader-joes/"
+    },
+    {
+     "title": "Uttar Pradesh, Uttar Pradesh, India",
+     "country": "IN",
+     "goldstein": 0.0,
+     "mentions": 20,
+     "tone": -7.22234761020155,
+     "lat": 27.25,
+     "lon": 80.75,
+     "url": "http://www.bignewsnetwork.com/news/279474161/allahabad-high-court-to-hear-appeals-against-death-sentence-in-meerut-blue-drum-murder-case"
+    },
+    {
+     "title": "Uttar Pradesh, Uttar Pradesh, India",
+     "country": "IN",
+     "goldstein": -0.4,
+     "mentions": 20,
+     "tone": -7.22234761020155,
+     "lat": 27.25,
+     "lon": 80.75,
+     "url": "http://www.bignewsnetwork.com/news/279474161/allahabad-high-court-to-hear-appeals-against-death-sentence-in-meerut-blue-drum-murder-case"
+    },
+    {
+     "title": "Australia",
+     "country": "AS",
+     "goldstein": -0.4,
+     "mentions": 20,
+     "tone": -4.01002506265664,
+     "lat": -25.0,
+     "lon": 135.0,
+     "url": "https://www.macleayargus.com.au/story/9400209/ex-premier-warned-cfmeu-would-blow-up-project-budgets/"
+    },
+    {
+     "title": "United Kingdom",
+     "country": "UK",
+     "goldstein": -5.0,
+     "mentions": 20,
+     "tone": -4.03361344537815,
+     "lat": 54.0,
+     "lon": -4.0,
+     "url": "https://jonathanturley.org/2026/11/28/the-sweeney-todd-law-the-united-kingdom-moves-to-require-licenses-to-sell-knives/comment-page-4/"
+    },
+    {
+     "title": "Wellington, New Zealand (general), New Zealand",
+     "country": "NZ",
+     "goldstein": 2.8,
+     "mentions": 20,
+     "tone": 2.60869565217391,
+     "lat": -41.3,
+     "lon": 174.783,
+     "url": "https://www.nzherald.co.nz/nz/politics/coalition-negotiations-where-in-the-world-is-winston-peters/PJTCHM2SKVEZBOJGVPCIDKVR24/"
+    },
+    {
+     "title": "Melbourne, Victoria, Australia",
+     "country": "AS",
+     "goldstein": -0.4,
+     "mentions": 18,
+     "tone": -0.68259385665529,
+     "lat": -37.8167,
+     "lon": 144.967,
+     "url": "https://www.brisbanetimes.com.au/national/victoria/are-you-kidding-locals-livid-at-council-s-cubby-removal-plans-20261130-p61h43.html"
+    },
+    {
+     "title": "Houston, Texas, United States",
+     "country": "US",
+     "goldstein": 1.9,
+     "mentions": 16,
+     "tone": -0.59371887450199,
+     "lat": 29.7633,
+     "lon": -95.3633,
+     "url": "https://www.953thescore.com/2026/11/29/warriors-g-stephen-curry-oblique-targeting-return-dec-7-or-10/"
+    },
+    {
+     "title": "Brisbane, Queensland, Australia",
+     "country": "AS",
+     "goldstein": 7.4,
+     "mentions": 16,
+     "tone": -6.72897196261683,
+     "lat": -27.5,
+     "lon": 153.017,
+     "url": "https://www.perthnow.com.au/news/systemic-defence-failures-safety-risks-exposed-in-bombshell-report-into-fatal-mrh90-taipan-tragedy-c-23231400"
+    },
+    {
+     "title": "Brisbane, Queensland, Australia",
+     "country": "AS",
+     "goldstein": -2.0,
+     "mentions": 16,
+     "tone": -6.72897196261683,
+     "lat": -27.5,
+     "lon": 153.017,
+     "url": "https://www.perthnow.com.au/news/systemic-defence-failures-safety-risks-exposed-in-bombshell-report-into-fatal-mrh90-taipan-tragedy-c-23231400"
+    },
+    {
+     "title": "Madrid, Madrid, Spain",
+     "country": "SP",
+     "goldstein": 0.0,
+     "mentions": 16,
+     "tone": -2.17917675544794,
+     "lat": 40.4,
+     "lon": -3.68333,
+     "url": "https://www.smh.com.au/world/europe/we-need-a-change-why-spain-s-unhappy-voters-swung-hard-behind-the-right-20261130-p61iey.html"
+    },
+    {
+     "title": "Uttar Pradesh, Uttar Pradesh, India",
+     "country": "IN",
+     "goldstein": 3.0,
+     "mentions": 16,
+     "tone": -7.22234761020155,
+     "lat": 27.25,
+     "lon": 80.75,
+     "url": "http://www.bignewsnetwork.com/news/279474161/allahabad-high-court-to-hear-appeals-against-death-sentence-in-meerut-blue-drum-murder-case"
+    },
+    {
+     "title": "Virginia, United States",
+     "country": "US",
+     "goldstein": -10.0,
+     "mentions": 16,
+     "tone": -13.3333333333333,
+     "lat": 37.768,
+     "lon": -78.2057,
+     "url": "https://cedarnews.net/newstasks/1214495/shooting-second-quarter-slowdown-stalls-virginias-63/"
+    },
+    {
+     "title": "Toronto, Ontario, Canada",
+     "country": "CA",
+     "goldstein": -9.5,
+     "mentions": 15,
+     "tone": -7.94297805991759,
+     "lat": 43.6667,
+     "lon": -79.4167,
+     "url": "https://www.cp24.com/local/toronto/2026/11/30/2-in-hospital-following-west-end-stabbing-toronto-police/"
+    },
+    {
+     "title": "Sydney, New South Wales, Australia",
+     "country": "AS",
+     "goldstein": 2.8,
+     "mentions": 14,
+     "tone": -1.58982511923688,
+     "lat": -33.8833,
+     "lon": 151.217,
+     "url": "https://www.smh.com.au/technology/australian-led-ai-porn-company-under-scrutiny-over-age-checks-20261130-p61h9v.html"
+    },
+    {
+     "title": "Sydney, New South Wales, Australia",
+     "country": "AS",
+     "goldstein": 4.0,
+     "mentions": 14,
+     "tone": -1.58982511923688,
+     "lat": -33.8833,
+     "lon": 151.217,
+     "url": "https://www.smh.com.au/technology/australian-led-ai-porn-company-under-scrutiny-over-age-checks-20261130-p61h9v.html"
+    },
+    {
+     "title": "Sydney, New South Wales, Australia",
+     "country": "AS",
+     "goldstein": 1.9,
+     "mentions": 14,
+     "tone": -1.58982511923688,
+     "lat": -33.8833,
+     "lon": 151.217,
+     "url": "https://www.smh.com.au/technology/australian-led-ai-porn-company-under-scrutiny-over-age-checks-20261130-p61h9v.html"
+    },
+    {
+     "title": "New Zealand",
+     "country": "NZ",
+     "goldstein": -2.0,
+     "mentions": 14,
+     "tone": 4.03489640130861,
+     "lat": -42.0,
+     "lon": 174.0,
+     "url": "https://www.scoop.co.nz/stories/BU2611/S00274/nearly-half-of-kiwi-christmas-shoppers-will-gift-secondhand-as-trade-me-reveals-top-searches-most-viewed-listings.htm"
+    },
+    {
+     "title": "Ghana",
+     "country": "GH",
+     "goldstein": 5.2,
+     "mentions": 13,
+     "tone": 1.76470588235295,
+     "lat": 8.0,
+     "lon": -2.0,
+     "url": "http://www.businessghana.com/site/news/business/360587/Shareholders-back-PBC%E2%80%99s-GHC300m-debt-restructuring-plan"
+    },
+    {
+     "title": "Australia",
+     "country": "AS",
+     "goldstein": 3.0,
+     "mentions": 12,
+     "tone": -4.01002506265664,
+     "lat": -25.0,
+     "lon": 135.0,
+     "url": "https://www.macleayargus.com.au/story/9400209/ex-premier-warned-cfmeu-would-blow-up-project-budgets/"
+    },
+    {
+     "title": "China",
+     "country": "CH",
+     "goldstein": -5.0,
+     "mentions": 12,
+     "tone": 0.0,
+     "lat": 35.0,
+     "lon": 105.0,
+     "url": "https://www.globaltimes.cn/page/202611/1375314.shtml"
+    },
+    {
+     "title": "Madrid, Madrid, Spain",
+     "country": "SP",
+     "goldstein": 7.4,
+     "mentions": 12,
+     "tone": -2.17917675544794,
+     "lat": 40.4,
+     "lon": -3.68333,
+     "url": "https://www.smh.com.au/world/europe/we-need-a-change-why-spain-s-unhappy-voters-swung-hard-behind-the-right-20261130-p61iey.html"
+    },
+    {
+     "title": "Australia",
+     "country": "AS",
+     "goldstein": 0.0,
+     "mentions": 12,
+     "tone": -4.01002506265664,
+     "lat": -25.0,
+     "lon": 135.0,
+     "url": "https://www.macleayargus.com.au/story/9400209/ex-premier-warned-cfmeu-would-blow-up-project-budgets/"
+    },
+    {
+     "title": "Australia",
+     "country": "AS",
+     "goldstein": 6.0,
+     "mentions": 12,
+     "tone": -4.01002506265664,
+     "lat": -25.0,
+     "lon": 135.0,
+     "url": "https://www.macleayargus.com.au/story/9400209/ex-premier-warned-cfmeu-would-blow-up-project-budgets/"
+    },
+    {
+     "title": "Malta",
+     "country": "MT",
+     "goldstein": 0.0,
+     "mentions": 12,
+     "tone": -1.58982511923688,
+     "lat": 35.916667,
+     "lon": 14.433333,
+     "url": "https://www.smh.com.au/technology/australian-led-ai-porn-company-under-scrutiny-over-age-checks-20261130-p61h9v.html"
+    },
+    {
+     "title": "Jasper County, Iowa, United States",
+     "country": "US",
+     "goldstein": 3.4,
+     "mentions": 12,
+     "tone": -8.40336134453782,
+     "lat": 41.6833,
+     "lon": -93.0502,
+     "url": "https://www.kcci.com/article/jasper-county-sheriff-seeks-help-identifying-baxter-robbery-suspect/74559069"
+    },
+    {
+     "title": "Houston, Texas, United States",
+     "country": "US",
+     "goldstein": 2.8,
+     "mentions": 12,
+     "tone": -0.66141683266932,
+     "lat": 29.7633,
+     "lon": -95.3633,
+     "url": "https://www.953thescore.com/2026/11/29/warriors-g-stephen-curry-oblique-targeting-return-dec-7-or-10/"
+    },
+    {
+     "title": "United States",
+     "country": "US",
+     "goldstein": 6.4,
+     "mentions": 10,
+     "tone": 1.6025641025641,
+     "lat": 39.828175,
+     "lon": -98.5795,
+     "url": "https://www.newindianexpress.com/business/2026/Nov/30/hmsi-plans-more-scooters-to-counter-rising-competition"
+    },
+    {
+     "title": "New Delhi, Delhi, India",
+     "country": "IN",
+     "goldstein": 4.0,
+     "mentions": 10,
+     "tone": 1.88205771643663,
+     "lat": 28.6,
+     "lon": 77.2,
+     "url": "https://news.webindia123.com/news/Articles/India/20261130/4526242.html"
+    },
+    {
+     "title": "United States",
+     "country": "US",
+     "goldstein": 8.0,
+     "mentions": 10,
+     "tone": 1.60804020100503,
+     "lat": 39.828175,
+     "lon": -98.5795,
+     "url": "https://www.trend.az/casia/kazakhstan/4251765.html"
+    }
+   ],
+   "n": 40
+  },
+  {
+   "id": "air_military",
+   "label": "Air (military) \u2014 adsb.lol",
+   "class": "keyless-free (ODbL) \u2014 180s cadence since 2026-11-28 (box egress drew HTTP 429 at 60s; desk egress read 200) + in-cycle retry 0/20/45s",
+   "as_of": "2026-11-30T05:19:58+00:00",
+   "cadence_s": 180,
+   "status": "ok",
+   "items": [
+    {
+     "callsign": "RCH661",
+     "alt": "ground",
+     "lat": 61.254144,
+     "lon": -149.815954,
+     "type": "C17"
+    },
+    {
+     "callsign": "RCH166",
+     "alt": 35025,
+     "lat": 46.523562,
+     "lon": -110.33535,
+     "type": "C17"
+    },
+    {
+     "callsign": "G72231",
+     "alt": 4750,
+     "lat": 28.572041,
+     "lon": -99.933364,
+     "type": "EC45"
+    },
+    {
+     "callsign": "R72230",
+     "alt": 5225,
+     "lat": 27.517028,
+     "lon": -99.481888,
+     "type": "EC45"
+    },
+    {
+     "callsign": "RCH746",
+     "alt": 16075,
+     "lat": 37.55497,
+     "lon": -76.034301,
+     "type": "C17"
+    },
+    {
+     "callsign": "RRR7230",
+     "alt": 15000,
+     "lat": 53.558121,
+     "lon": 0.260141,
+     "type": "R135"
+    },
+    {
+     "callsign": "ae04fd",
+     "alt": 16000,
+     "lat": 53.218798,
+     "lon": 2.043335,
+     "type": "K35R"
+    },
+    {
+     "callsign": "@@@@@@@@",
+     "alt": "ground",
+     "lat": 43.523351,
+     "lon": 4.947542,
+     "type": "A332"
+    },
+    {
+     "callsign": "FAF4092",
+     "alt": 34000,
+     "lat": 45.082535,
+     "lon": 11.618958,
+     "type": "A332"
+    },
+    {
+     "callsign": "IAM1480",
+     "alt": 25000,
+     "lat": 38.560867,
+     "lon": 11.953065,
+     "type": "B350"
+    },
+    {
+     "callsign": "FAF4091",
+     "alt": 30000,
+     "lat": 45.220348,
+     "lon": 12.113534,
+     "type": "A332"
+    },
+    {
+     "callsign": "IAM1429",
+     "alt": 35000,
+     "lat": 41.284107,
+     "lon": 13.083905,
+     "type": "B762"
+    },
+    {
+     "callsign": "CEF05G",
+     "alt": 18025,
+     "lat": 50.060135,
+     "lon": 13.313797,
+     "type": "C295"
+    },
+    {
+     "callsign": "@@@@@@@@",
+     "alt": 31000,
+     "lat": 45.674944,
+     "lon": 16.249995,
+     "type": "IL76"
+    },
+    {
+     "callsign": "N21",
+     "alt": 16000,
+     "lat": 65.315369,
+     "lon": 25.043445,
+     "type": "C295"
+    },
+    {
+     "callsign": "MFO695",
+     "alt": 9075,
+     "lat": null,
+     "lon": null,
+     "type": "C295"
+    },
+    {
+     "callsign": "743597",
+     "alt": null,
+     "lat": null,
+     "lon": null,
+     "type": "M28"
+    },
+    {
+     "callsign": "DU202",
+     "alt": 200,
+     "lat": 24.8974,
+     "lon": 55.148061,
+     "type": "A139"
+    },
+    {
+     "callsign": "FRS31",
+     "alt": 6025,
+     "lat": 24.058336,
+     "lon": 55.393844,
+     "type": "PC21"
+    },
+    {
+     "callsign": "FRS21",
+     "alt": 3725,
+     "lat": 24.131284,
+     "lon": 55.4253,
+     "type": "PC21"
+    },
+    {
+     "callsign": "FRS41",
+     "alt": 3475,
+     "lat": 24.243614,
+     "lon": 55.463286,
+     "type": "PC21"
+    },
+    {
+     "callsign": "FRSF1",
+     "alt": 11850,
+     "lat": 24.587357,
+     "lon": 55.566305,
+     "type": "PC21"
+    },
+    {
+     "callsign": "FRSE1",
+     "alt": 2450,
+     "lat": 24.390998,
+     "lon": 55.629324,
+     "type": "PC21"
+    },
+    {
+     "callsign": "TSTR125",
+     "alt": 8800,
+     "lat": 12.933898,
+     "lon": 77.49817,
+     "type": "D228"
+    },
+    {
+     "callsign": "VUAUI",
+     "alt": 35025,
+     "lat": 23.572191,
+     "lon": 83.045136,
+     "type": "C17"
+    },
+    {
+     "callsign": "FORDEC",
+     "alt": 4925,
+     "lat": 13.788447,
+     "lon": 100.079185,
+     "type": "CT4"
+    },
+    {
+     "callsign": "MTL221",
+     "alt": 17525,
+     "lat": 13.106506,
+     "lon": 100.330416,
+     "type": "C295"
+    },
+    {
+     "callsign": "PUTRA01",
+     "alt": 29000,
+     "lat": 3.392441,
+     "lon": 103.390565,
+     "type": "GLEX"
+    },
+    {
+     "callsign": "J069KT",
+     "alt": 6325,
+     "lat": -7.776077,
+     "lon": 110.558213,
+     "type": "KT1"
+    },
+    {
+     "callsign": "RAPT12",
+     "alt": 9125,
+     "lat": -31.430101,
+     "lon": 115.950524,
+     "type": "HAWK"
+    },
+    {
+     "callsign": "EGLE843",
+     "alt": 1200,
+     "lat": -31.671489,
+     "lon": 115.99574,
+     "type": "PC21"
+    },
+    {
+     "callsign": "VIPR76",
+     "alt": 600,
+     "lat": -31.666168,
+     "lon": 116.013202,
+     "type": "PC21"
+    },
+    {
+     "callsign": "R204",
+     "alt": 14000,
+     "lat": 10.662511,
+     "lon": 123.969197,
+     "type": "C295"
+    },
+    {
+     "callsign": "MALUS20",
+     "alt": 46000,
+     "lat": 37.719748,
+     "lon": 126.935186,
+     "type": "Q4"
+    },
+    {
+     "callsign": "CARD38",
+     "alt": 950,
+     "lat": 36.996879,
+     "lon": 127.066378,
+     "type": "H60"
+    },
+    {
+     "callsign": "CARD12",
+     "alt": "ground",
+     "lat": 37.454185,
+     "lon": 127.111204,
+     "type": "H60"
+    },
+    {
+     "callsign": "PTZNA",
+     "alt": "ground",
+     "lat": 37.458115,
+     "lon": 127.115206,
+     "type": null
+    },
+    {
+     "callsign": "CATS21",
+     "alt": 26000,
+     "lat": 34.038857,
+     "lon": 130.555401,
+     "type": "BE20"
+    },
+    {
+     "callsign": "TATRA52",
+     "alt": 20000,
+     "lat": 34.85515,
+     "lon": 132.651386,
+     "type": "B762"
+    },
+    {
+     "callsign": "COSMO10",
+     "alt": 36975,
+     "lat": 35.156891,
+     "lon": 137.058199,
+     "type": "KC2"
+    },
+    {
+     "callsign": "N138UA",
+     "alt": 2975,
+     "lat": 35.581009,
+     "lon": 139.301491,
+     "type": "DA40"
+    },
+    {
+     "callsign": "NINJA16",
+     "alt": 800,
+     "lat": 35.526581,
+     "lon": 139.371128,
+     "type": "H60"
+    },
+    {
+     "callsign": "PLUTO33",
+     "alt": 2900,
+     "lat": 35.84769,
+     "lon": 139.435087,
+     "type": "C68A"
+    },
+    {
+     "callsign": "BLCAT54",
+     "alt": 21000,
+     "lat": 37.905904,
+     "lon": 140.198922,
+     "type": "BE20"
+    },
+    {
+     "callsign": "BLCAT60",
+     "alt": 25000,
+     "lat": 38.41621,
+     "lon": 140.394104,
+     "type": "BE20"
+    },
+    {
+     "callsign": "SHDE51",
+     "alt": 41600,
+     "lat": -34.690338,
+     "lon": 141.522908,
+     "type": "GLF5"
+    },
+    {
+     "callsign": "MUST",
+     "alt": 1300,
+     "lat": -38.115809,
+     "lon": 147.260444,
+     "type": "PC21"
+    },
+    {
+     "callsign": "ALDN75",
+     "alt": 8800,
+     "lat": -37.538315,
+     "lon": 147.306265,
+     "type": "PC21"
+    },
+    {
+     "callsign": "ALDN53",
+     "alt": 10750,
+     "lat": -38.116367,
+     "lon": 147.620485,
+     "type": "PC21"
+    },
+    {
+     "callsign": "EMYU71",
+     "alt": 1975,
+     "lat": -35.039218,
+     "lon": 150.306358,
+     "type": "EC35"
+    },
+    {
+     "callsign": "TAIP29",
+     "alt": 1050,
+     "lat": -34.772613,
+     "lon": 150.363979,
+     "type": "EC35"
+    },
+    {
+     "callsign": "DRGN21",
+     "alt": 23075,
+     "lat": -28.539641,
+     "lon": 150.450709,
+     "type": "A332"
+    },
+    {
+     "callsign": "TAIP78",
+     "alt": 325,
+     "lat": -34.859852,
+     "lon": 150.926857,
+     "type": "EC35"
+    },
+    {
+     "callsign": "WALR",
+     "alt": 2925,
+     "lat": -27.065331,
+     "lon": 151.905265,
+     "type": "H60"
+    },
+    {
+     "callsign": "DLTA11",
+     "alt": 6675,
+     "lat": -32.194643,
+     "lon": 152.410023,
+     "type": "PC21"
+    },
+    {
+     "callsign": "JUNO72",
+     "alt": 6100,
+     "lat": -27.818848,
+     "lon": 152.568642,
+     "type": "EC35"
+    },
+    {
+     "callsign": "WLBY42",
+     "alt": 1225,
+     "lat": -27.569632,
+     "lon": 152.667283,
+     "type": "C27J"
+    },
+    {
+     "callsign": "KNG50",
+     "alt": 4425,
+     "lat": -41.497375,
+     "lon": 174.713766,
+     "type": "B350"
+    },
+    {
+     "callsign": "adf7e7",
+     "alt": "ground",
+     "lat": null,
+     "lon": null,
+     "type": null
+    },
+    {
+     "callsign": "@@@@@@@@",
+     "alt": 4800,
+     "lat": null,
+     "lon": null,
+     "type": "DH8C"
+    }
+   ],
+   "n": 60
+  },
+  {
+   "id": "weather_points",
+   "label": "Weather \u2014 chokepoint points (Open-Meteo)",
+   "class": "keyless-free",
+   "as_of": "2026-11-30T05:10:54+00:00",
+   "cadence_s": 900,
+   "status": "ok",
+   "items": [
+    {
+     "point": "Hormuz",
+     "lat": 26.56,
+     "lon": 56.25,
+     "temp_c": 25.3,
+     "wind_kmh": 17.9,
+     "code": 3
+    },
+    {
+     "point": "Bab el-Mandeb",
+     "lat": 12.5,
+     "lon": 45.0,
+     "temp_c": 26.5,
+     "wind_kmh": 33.4,
+     "code": 51
+    },
+    {
+     "point": "Suez",
+     "lat": 30.0,
+     "lon": 32.55,
+     "temp_c": 17.2,
+     "wind_kmh": 5.5,
+     "code": 2
+    },
+    {
+     "point": "Malacca",
+     "lat": 2.2,
+     "lon": 102.25,
+     "temp_c": 26.3,
+     "wind_kmh": 3.7,
+     "code": 81
+    },
+    {
+     "point": "Taiwan Strait",
+     "lat": 24.9,
+     "lon": 119.6,
+     "temp_c": 19.9,
+     "wind_kmh": 22.1,
+     "code": 0
+    },
+    {
+     "point": "Panama",
+     "lat": 9.08,
+     "lon": -79.68,
+     "temp_c": 25.9,
+     "wind_kmh": 5.2,
+     "code": 2
+    }
+   ],
+   "n": 6
+  },
+  {
+   "id": "ais_vessels",
+   "label": "Vessels \u2014 AISStream (chokepoint box, rotating)",
+   "class": "free-key (his signup, Q126 GO 2026-11-28) \u2014 1 connection / 1 box, boxes rotate per cycle",
+   "as_of": "2026-11-30T05:15:56+00:00",
+   "cadence_s": 300,
+   "status": "awaiting-key",
+   "items": [],
+   "error": "AISSTREAM_API_KEY not set",
+   "n": 0
+  },
+  {
+   "id": "air_opensky",
+   "label": "Air (global states) \u2014 OpenSky",
+   "class": "free-account (his signup, Q127 GO 2026-11-28) \u2014 adsb.lol stays the keyless air primary",
+   "as_of": "2026-11-30T05:10:54+00:00",
+   "cadence_s": 900,
+   "status": "awaiting-key",
+   "items": [],
+   "error": "OPENSKY_USER/OPENSKY_PASS not set",
+   "n": 0
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SIGNATURE: One arc, nine segments — the ship's health is a single instrument you read at a glance. -->
+<title>Dragnet R2 — BRIDGE</title><style>
+:root{--bg:#080d15;--panel:#101824;--line:#243347;--ink:#dce8f5;--mut:#8193a8;--cy:#55d6e8;--am:#ffbf4a;--rd:#ff5964}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:13px/1.45 ui-monospace,Menlo,monospace;margin:0;display:grid;grid-template-rows:auto auto 1fr auto;height:100vh}
+.top{display:flex;gap:14px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.12em}.brand span{color:var(--cy)}.bluf{font-size:13.5px}
+.markets{display:flex;gap:12px;flex-wrap:wrap}.sym svg{vertical-align:-3px}.up{color:#55d6e8}.dn{color:var(--rd)}i{font-style:normal}
+.clockbox{display:flex;gap:8px;align-items:center;margin-left:auto}.info{background:none;border:1px solid var(--line);color:var(--mut);border-radius:50%;width:24px;height:24px;cursor:pointer}
+.face{padding:8px 14px;color:var(--mut);border-bottom:1px solid var(--line);font-size:12px}
+#failbar{background:#3a1420;color:#ffb3ba;padding:6px 14px;font-size:12px}body.lastgood .main{filter:grayscale(.75) brightness(.7)}body.nodata .main{opacity:.35}
+.main{display:grid;grid-template-columns:250px 1fr 320px;min-height:0}
+.left{border-right:1px solid var(--line);padding:10px 12px;overflow:auto}.left h4{font-size:11px;letter-spacing:.13em;color:var(--mut);margin:12px 0 6px}
+.left ul{list-style:none;padding:0;margin:0}.left li{margin:4px 0}.left a{color:#9fc1ee;text-decoration:none}
+.heatrow{display:flex;gap:6px;align-items:center;margin:2px 0}.heatrow span{width:86px;font-size:10.5px;color:var(--mut)}.heatcells{display:flex;gap:2px}.heatcells i{width:7px;height:10px;display:block}
+.stage{position:relative;overflow:auto;padding:10px}
+.stage .bgmap{position:absolute;inset:0;opacity:.5}.stage .bgmap svg{width:100%;height:100%}
+.gaugewrap{position:relative;text-align:center;padding-top:6px}
+.gaugewrap svg{max-width:620px;width:92%}
+.consoles{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:900px;margin:10px auto 0}
+.console{border:1px solid var(--line);background:rgba(13,20,34,.92);padding:8px 10px;cursor:pointer}
+.console .crew{display:flex;gap:9px;align-items:center}
+.console .sprite{width:34px;height:40px;image-rendering:pixelated}
+.console .nm{font-size:10.5px;letter-spacing:.1em}.console .lv{font-size:13.5px;font-weight:700;color:var(--cy);text-shadow:0 0 6px rgba(85,214,232,.4)}
+.console.awaiting{outline:1px dashed var(--mut);outline-offset:-5px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.console[data-state="work"] .sprite{animation:bob 1.8s ease-in-out infinite}
+@keyframes lamp{0%,100%{opacity:1}50%{opacity:.15}}.console .lamp{display:none;position:absolute;top:6px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--rd);box-shadow:0 0 9px var(--rd);animation:lamp 1s infinite}.console[data-state="slump"] .lamp{display:block}.console{position:relative}
+.right{border-left:1px solid var(--line);padding:10px 12px;overflow:auto}
+.rcard{border:1px solid var(--line);padding:7px 9px;margin:0 0 8px;background:var(--panel)}.rcard.hl{border-color:var(--cy)}
+.rcard header{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em}.rcard p{margin:3px 0;font-size:12px}.rcard a{color:#9fc1ee}.mut{color:var(--mut)}
+.ticker{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 14px;overflow:hidden}
+.ttrack{overflow:hidden;flex:1}.tmove{display:inline-block;white-space:nowrap;animation:tick 70s linear infinite}.ttrack:hover .tmove{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker a{color:var(--ink);text-decoration:none;margin-right:8px}.tsep{color:var(--line);margin-right:8px}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:360px;background:#0c1422;border-left:1px solid var(--cy);padding:14px;overflow:auto;transform:translateX(105%);transition:transform .25s;z-index:5}
+#drawer.open{transform:none}.ditem{border:1px solid var(--line);padding:6px 8px;margin:6px 0}.ditem a{color:#9fc1ee}
+.chip{border:1px solid var(--line);padding:0 6px;font-size:11px}
+@keyframes flashUp{0%{background:rgba(61,220,132,.3)}100%{background:transparent}}@keyframes flashDn{0%{background:rgba(255,89,100,.3)}100%{background:transparent}}
+.fUp{animation:flashUp .6s}.fDn{animation:flashDn .6s}
+.officer .sprite{width:30px;height:35px;image-rendering:pixelated}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<header class="top"><div class="brand">DRAGNET <span>R2-C · BRIDGE</span></div>
+<div class="officer" id="officer"></div>
+<div class="bluf" id="bluf">…</div>
+<div class="markets" id="markets"></div>
+<div class="clockbox"><span id="clock">--:--:-- UTC</span><svg class="sweep" width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="#1d2a44" stroke-width="2.5"/><circle id="sweeparc" cx="15" cy="15" r="12" fill="none" stroke="#55d6e8" stroke-width="2.5" stroke-dasharray="75.4" stroke-dashoffset="75.4" transform="rotate(-90 15 15)"/></svg></div>
+<button class="info" onclick="document.getElementById('face').hidden=!document.getElementById('face').hidden">ⓘ</button></header>
+<div class="face" id="face" hidden>A/B SET R2 · DRAGNET HOMEPAGE · axis: visual/data presentation over the Living Command Deck obligations · ONE data view (live.json) · window: second sitting after landing, or 7 days · unpicked → EA batch as ONE item · losers retire on the pick.<br><i>One arc, nine segments — the ship's health is a single instrument you read at a glance.</i></div>
+<div id="failbar" hidden></div>
+<div class="main">
+<aside class="left"><h4>🗺️ LAYERS + CHOKEPOINTS</h4><ul id="chokes"></ul>
+<h4>📰 EDITIONS LOBBY</h4><p><a href="../../">Standing homepage (control)</a></p><p><a href="../../the-arcade-the-construct-front-door/artifact.html">The Arcade · The Construct</a></p>
+<h4>🌡️ SESSION HISTORY</h4><div id="heat"></div><p class="mut">session history — accumulated across this page's reads, not server history</p></aside>
+<main class="stage">
+<div class="gaugewrap" id="gauge"></div>
+<div class="consoles" id="consoles"></div><div class="card" style="position:relative;margin:12px auto 0;max-width:900px"><h3 style="margin:0 0 6px;font-size:11px;letter-spacing:.14em;color:#aec6ea">🗺️ TACTICAL PLOT — every geo item, pins linked</h3><svg id="geomap" viewBox="0 0 720 360" style="width:100%;height:190px"></svg></div></main>
+<aside class="right" id="rail"></aside></div>
+<footer class="ticker"><strong>LIVE</strong><div class="ttrack"><div class="tmove" id="ticker">…</div></div></footer>
+<aside id="drawer"></aside>
+<script src="dragnet-r2-deck.js"></script><script>
+const CHOKE=[{"n": "Hormuz", "lat": 26.56, "lon": 56.25}, {"n": "Malacca", "lat": 2.5, "lon": 101.0}, {"n": "Bab el-Mandeb", "lat": 12.6, "lon": 43.4}, {"n": "Suez", "lat": 30.4, "lon": 32.3}, {"n": "Panama", "lat": 9.1, "lon": -79.7}, {"n": "Taiwan Strait", "lat": 24.9, "lon": 119.7}];
+function geoSVG(v,dim){let g='';for(let lon=-180;lon<=180;lon+=30){const x=(lon+180)/360*720;g+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="360" stroke="#16223a"/>';}
+ for(let lat=-60;lat<=75;lat+=15){const y=(90-lat)/180*360;g+='<line x1="0" y1="'+y+'" x2="720" y2="'+y+'" stroke="#16223a"/>';}
+ const COL={seismic:'#ffbf4a',hazards_gdacs:'#ff5964',hazards_eonet:'#ffd08a',events_gdelt:'#55d6e8',air_military:'#8193a8',weather_points:'#2ea8b8'};
+ v.feeds.forEach(f=>{(f.items||[]).forEach(i=>{if(i.lat==null)return;const x=(i.lon+180)/360*720,y=(90-i.lat)/180*360;const r=i.mag?1.4+i.mag*.9:2.4;
+  const circ='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(COL[f.id]||'#8193a8')+'" opacity="'+(dim?.45:.85)+'"><title>'+esc(f.id)+' — '+esc(i.title||i.callsign||i.point||'')+'</title></circle>';
+  g+=i.url?'<a href="'+esc(i.url)+'">'+circ+'</a>':circ;});});
+ CHOKE.forEach(c=>{const x=(c.lon+180)/360*720,y=(90-c.lat)/180*360;
+  g+='<a href="https://en.wikipedia.org/wiki/'+esc(c.n.replace(/ /g,'_'))+'"><rect x="'+(x-3)+'" y="'+(y-3)+'" width="6" height="6" fill="none" stroke="#55d6e8"/><text x="'+(x+6)+'" y="'+(y+3)+'" fill="#55d6e8" font-size="9">'+esc(c.n)+'</text></a>';});
+ return g;}
+function sparkLabel(v){const mk=(v.feeds.find(f=>f.id==='markets')||{}).items||[];const withHist=mk.filter(i=>Array.isArray(i.history)&&i.history.length>1).length;
+ return withHist?' <span class="mut" style="font-size:10.5px">sparklines: emitted history</span>':' <span class="mut" style="font-size:10.5px">sparklines: session · '+(window._sparkN||0)+' reads</span>';}
+function marketsHTML(v){const mk=(v.feeds.find(f=>f.id==='markets')||{}).items||[];
+ return mk.map(i=>{const d=i.prev_close?((i.price-i.prev_close)/i.prev_close*100):0;const prev=(window._px||{})[i.symbol];const fl=prev!=null&&prev!==i.price?(i.price>prev?'fUp':'fDn'):'';(window._px=window._px||{})[i.symbol]=i.price;
+ const useHist=Array.isArray(i.history)&&i.history.length>1;const hist=useHist?i.history:(window._spark=window._spark||{})[i.symbol]=((window._spark||{})[i.symbol]||[]).concat(i.price).slice(-14);if(!useHist)window._sparkN=(window._sparkN||0)+1;
+ const mn=Math.min(...hist),mx=Math.max(...hist),rg=(mx-mn)||1;const pts=hist.map((p,j)=>((j/(Math.max(1,hist.length-1)))*54).toFixed(1)+','+(13-((p-mn)/rg)*12).toFixed(1)).join(' ');
+ return '<span class="sym '+fl+'"><b>'+esc(i.symbol)+'</b> '+i.price+' <i class="'+(d>=0?'up':'dn')+'">'+(d>=0?'▲':'▼')+Math.abs(d).toFixed(2)+'%</i> <svg width="54" height="14"><polyline points="'+pts+'" fill="none" stroke="'+(d>=0?'#55d6e8':'#ff5964')+'" stroke-width="1.2"/></svg></span>';}).join('');}
+function railHTML(v){const F=[...v.feeds].sort((a,b)=>{const w=s=>panelState(s).level==='ok'?2:panelState(s).level==='awaiting'?1:0;return w(a)-w(b);});
+ return F.map(f=>{const lv=leadValue(f);const st=panelState(f);
+ return '<article class="rcard" data-feed="'+f.id+'"><header>'+esc(f.id)+' <span class="age" style="color:'+LVL_COLOR[st.level]+'">'+st.ageText+'</span></header><b>'+lv.main+'</b> <span class="mut">'+lv.sub+'</span><details><summary>'+(f.items||[]).length+' items</summary>'+(f.items||[]).slice(0,8).map(i=>'<p>'+(i.url?'<a href="'+esc(i.url)+'">'+esc(i.title||i.callsign||i.point||i.symbol||'')+'</a>':esc(i.title||i.callsign||i.point||i.symbol||''))+'</p>').join('')+'</details></article>';}).join('');}
+function tickerHTML(v){return tickerItems(v).map(t=>{const inner='<b>'+esc(t.feed)+'</b> '+esc(t.title)+(t.val?' · '+esc(t.val):'');return t.url?'<a href="'+esc(t.url)+'">'+inner+'</a>':'<span>'+inner+'</span>';}).join('<span class="tsep">///</span>');}
+function drawerHTML(f){const st=panelState(f);return '<h3>'+esc(f.label)+'</h3><p class="mut">'+esc(f.class||'')+' · '+st.ageText+' · status '+esc(f.status||'')+'</p>'+(f.items||[]).map(i=>'<article class="ditem">'+(i.url?'<a href="'+esc(i.url)+'">'+esc(i.title||i.callsign||i.point||i.symbol||'item')+'</a>':esc(i.title||i.callsign||i.point||i.symbol||'item'))+''+(i.mag?' <span class="chip">M '+i.mag+'</span>':'')+(i.mentions?' <span class="chip">'+i.mentions+' mentions</span>':'')+(i.price?' <span class="chip">'+i.price+'</span>':'')+'</article>').join('');}
+let drawerFeed=null;
+function wireDrawer(v){document.querySelectorAll('[data-station]').forEach(el=>{el.onclick=()=>{const f=v.feeds.find(x=>x.id===el.dataset.station);const d=document.getElementById('drawer');d.innerHTML=drawerHTML(f)+'<button onclick="document.getElementById(\'drawer\').classList.remove(\'open\')">close</button>';d.classList.add('open');};
+ el.onmouseenter=()=>document.querySelectorAll('.rcard').forEach(c=>c.classList.toggle('hl',c.dataset.feed===el.dataset.station));
+ el.onmouseleave=()=>document.querySelectorAll('.rcard').forEach(c=>c.classList.remove('hl'));});}
+setInterval(()=>{const c=document.getElementById('clock');if(c)c.textContent=new Date().toISOString().slice(11,19)+' UTC';},1000);
+function onFail(n,has){const b=document.getElementById('failbar');if(b){b.hidden=false;b.textContent=has?('READ FAILED · last-good data shown greyed · retrying in '+n+'s'):('NO DATA YET · first read has not landed · retrying in '+n+'s');}document.body.classList.toggle('lastgood',has);document.body.classList.toggle('nodata',!has);}
+function onOk(){const b=document.getElementById('failbar');if(b)b.hidden=true;document.body.classList.remove('lastgood');}
+
+
+function arcSeg(cx,cy,r,a0,a1,col){const p=(a,r)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+ const [x0,y0]=p(a0,r),[x1,y1]=p(a1,r);return '<path d="M '+x0.toFixed(1)+' '+y0.toFixed(1)+' A '+r+' '+r+' 0 0 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="17" opacity="0.92"/>';}
+function render(v){onOk();
+ const worst=v.feeds.reduce((a,f)=>{const la=panelState(a).level,lf=panelState(f).level;const rank={down:0,'stale-red':1,'stale-amber':2,awaiting:3,ok:4};return rank[lf]<rank[la]?f:a;},v.feeds[0]);
+ document.getElementById('officer').innerHTML=spriteSVG(stateOf(worst),LVL_COLOR[panelState(worst).level]);
+ document.getElementById('bluf').innerHTML=blufHTML(v);
+ document.getElementById('markets').innerHTML=marketsHTML(v)+sparkLabel(v);
+ document.getElementById('rail').innerHTML=railHTML(v);
+ document.getElementById('heat').innerHTML=heatHTML(v);
+ const tk=tickerHTML(v);document.getElementById('ticker').innerHTML=tk+'<span class="tsep">///</span>'+tk;
+ document.getElementById('geomap').innerHTML=geoSVG(v,true);
+ const F=v.feeds;const rank={down:0,"stale-red":1,"stale-amber":2,ok:3,awaiting:4};
+ const ordered=[...F].sort((a,b)=>rank[panelState(a).level]-rank[panelState(b).level]);
+ const live=F.filter(f=>panelState(f).level!=="awaiting");const okN=live.filter(f=>panelState(f).level==="ok").length;
+ const step=180/Math.max(1,F.length);
+ let segs='';ordered.forEach((f,i)=>{const st=panelState(f);const a0=180+i*step+1.5,a1=180+(i+1)*step-1.5;
+  segs+='<g data-station="'+f.id+'" style="cursor:pointer">'+arcSeg(310,250,196,a0,a1,LVL_COLOR[st.level])+'<title>'+esc(f.id)+' — '+st.level+'</title></g>';
+  const am=(a0+a1)/2*Math.PI/180;const lx=310+222*Math.cos(am),ly=250+222*Math.sin(am);
+  segs+='<text x="'+lx.toFixed(0)+'" y="'+ly.toFixed(0)+'" text-anchor="middle" fill="'+LVL_COLOR[st.level]+'" font-size="9.5">'+esc(f.id)+'</text>';});
+ const na=180+(live.length?(okN/live.length):0)*180;const nx=310+150*Math.cos(na*Math.PI/180),ny=250+150*Math.sin(na*Math.PI/180);
+ document.getElementById('gauge').innerHTML='<svg viewBox="0 0 620 290">'+segs+'<line x1="310" y1="250" x2="'+nx.toFixed(1)+'" y2="'+ny.toFixed(1)+'" stroke="#dce8f5" stroke-width="2.5"/><circle cx="310" cy="250" r="7" fill="#dce8f5"/><text x="310" y="205" text-anchor="middle" fill="#dce8f5" font-size="30" font-weight="700">'+okN+' / '+live.length+'</text><text x="310" y="226" text-anchor="middle" fill="#8193a8" font-size="11" letter-spacing="2">LIVE FEEDS AT FULL STATE · AWAITING EXCLUDED</text></svg>';
+ document.getElementById('consoles').innerHTML=F.map(f=>{const lv=leadValue(f);const st=panelState(f);
+  return '<div class="console '+st.level+'" data-station="'+f.id+'" data-state="'+stateOf(f)+'"><span class="lamp"></span><div class="crew">'+spriteSVG(stateOf(f),LVL_COLOR[st.level])+'<div><div class="nm" style="color:'+LVL_COLOR[st.level]+'">'+esc(f.id.toUpperCase())+'</div><div class="lv">'+lv.main+'</div><div style="font-size:11.5px;margin-top:3px">'+nativeViz(f)+'</div></div><div style="margin-left:auto">'+ringSVG(f,40)+'</div></div></div>';}).join('');
+
+ document.getElementById('chokes').innerHTML=CHOKE.map(c=>'<li>◇ <a href="https://en.wikipedia.org/wiki/'+c.n.replace(/ /g,'_')+'">'+c.n+'</a></li>').join('');
+ const arc=document.getElementById('sweeparc');arc.style.transition='none';arc.style.strokeDashoffset='75.4';requestAnimationFrame(()=>{arc.style.transition='stroke-dashoffset 60s linear';arc.style.strokeDashoffset='0';});
+ document.querySelectorAll('[data-station]').forEach(el=>{el.tabIndex=0;el.onkeydown=e=>{if(e.key==='Enter')el.click();};});
+ wireDrawer(v);}
+Deck.start('../../live.json',render,onFail);
+</script></body></html>
