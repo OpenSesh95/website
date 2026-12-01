@@ -218,6 +218,24 @@
     "label": "Live essay page",
     "url": "https://seshstack.com/essays/fifteen-watts"
    }
+  },
+  {
+   "id": "R-0013",
+   "date": "2026-12-01",
+   "title": "The Doer Is a Story the System Tells returns live on the website \u2014 E3 re-publish, hash verified",
+   "series": "site-presence",
+   "outcome": "SHIPPED",
+   "summary": "The essay The Doer Is a Story the System Tells (E3) returned live on the website under the approved drip sequence: held back on Nov 17 with its text and hash frozen, it re-published on Dec 1 after the frozen hash verified against the staged text (sha256 of the stripped essay markdown, first 8: e4fc9832; the text itself untouched). One push carried 3 files \u2014 the essay page, the essays index, and the sitemap \u2014 as website commit 510590db, and the post-publish check battery passed with the page live.",
+   "counts": {
+    "files": 3
+   },
+   "hashes": {
+    "essay": "e4fc9832"
+   },
+   "source": {
+    "label": "Live essay page",
+    "url": "https://seshstack.com/essays/the-doer-is-a-story-the-system-tells"
+   }
   }
  ]
 }
