@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variant B — The Paper Ledger · seshstack preview</title>
+<style>
+  :root{
+    --paper:#faf6ee; --ink:#221c14; --muted:#6d6151;
+    --rule:#d8cdb4; --accent:#8a3324; --gold:#a87e2f;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:34px 24px 90px}
+  .preview-tag{font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--paper);background:var(--accent);display:inline-block;padding:3px 9px;text-transform:uppercase}
+  .masthead{border-bottom:3px double var(--ink);padding:22px 0 14px;text-align:center}
+  .masthead .over{font-family:var(--sans);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:56px;margin:6px 0 4px;font-weight:700}
+  .masthead .sub{font-style:italic;color:var(--muted);font-size:17px}
+  .lede{font-size:20px;text-align:center;max-width:50ch;margin:24px auto 0}
+  .oneline{font-size:17px;margin:6px 0;text-align:center;color:var(--muted)}
+  section{margin:48px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:16px}
+  .sec-head .no{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;white-space:nowrap}
+  h2{font-size:27px;margin:0;font-weight:700}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{font-family:var(--sans);font-size:12px;letter-spacing:.06em;border:1px solid var(--ink);background:var(--paper);color:var(--ink);padding:5px 12px;cursor:pointer;border-radius:20px}
+  .chip.on{background:var(--ink);color:var(--paper)}
+  table.ledger{width:100%;border-collapse:collapse;font-size:15px}
+  table.ledger th{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:2px solid var(--ink);padding:6px 8px;cursor:pointer;user-select:none}
+  table.ledger th:hover{color:var(--accent)}
+  table.ledger td{border-bottom:1px solid var(--rule);padding:9px 8px;vertical-align:top}
+  table.ledger td.id{font-variant-numeric:tabular-nums;color:var(--accent);white-space:nowrap}
+  table.ledger td.out{font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+  .live-note{font-family:var(--sans);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:640px){.cols{grid-template-columns:1fr} h1{font-size:40px}}
+  .entry h3{margin:0 0 4px;font-size:18px}
+  .entry p{color:var(--muted);font-size:15px;margin:0}
+  .essay{display:block;text-decoration:none;color:var(--ink);padding:12px 0;border-bottom:1px solid var(--rule)}
+  .essay .t{font-size:20px;font-weight:700}
+  .essay:hover .t{color:var(--accent)}
+  .drawbox{border:1px solid var(--rule);background:#fff;padding:18px;text-align:center}
+  .drawbox .card-title{font-size:21px;font-weight:700;min-height:30px}
+  .drawbox .card-line{color:var(--muted);font-style:italic;min-height:24px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+  .btn{font-family:var(--sans);font-size:13px;letter-spacing:.04em;border:1.5px solid var(--ink);color:var(--ink);padding:10px 16px;text-decoration:none;background:var(--paper);cursor:pointer}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+  label{font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:16px 0 5px}
+  input,select,textarea{width:100%;background:#fff;border:1px solid var(--rule);border-bottom:2px solid var(--ink);padding:10px 12px;font-family:var(--serif);font-size:16px;color:var(--ink)}
+  .sources{font-family:var(--sans);font-size:11.5px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px;margin-top:56px;line-height:1.9}
+  footer{margin-top:22px;border-top:3px double var(--ink);padding-top:14px;text-align:center;color:var(--muted);font-size:14px;font-style:italic}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="preview-tag">Preview · Variant B — not public</span>
+  <div class="masthead">
+    <div class="over">seshstack · est. in production</div>
+    <h1>Sesh B</h1>
+    <div class="sub">Kept like a ledger — every claim with its receipt.</div>
+  </div>
+  <p class="lede">Enterprise data &amp; AI architecture.</p>
+  <p class="oneline">Director, AI Products &amp; Technology Consulting — Strike It Rite.</p>
+  <p class="oneline">Building in public. Writing down what shipped.</p>
+
+  <section id="receipts">
+    <div class="sec-head"><span class="no">No. 1</span><h2>The Receipts</h2></div>
+    <div class="filters" id="filters">
+      <button class="chip on" data-f="ALL">All</button>
+      <button class="chip" data-f="SHIPPED">Shipped</button>
+      <button class="chip" data-f="VERIFIED">Verified</button>
+      <button class="chip" data-f="STAGED">Staged</button>
+    </div>
+    <table class="ledger">
+      <thead><tr><th data-k="id">Ref ↕</th><th data-k="title">Entry ↕</th><th data-k="outcome">Outcome ↕</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="live-note" id="livestate">Reading the ledger…</p>
+    <p style="color:var(--muted);font-style:italic">Click a column to sort. The withholding is part of the proof.</p>
+  </section>
+
+  <section id="work">
+    <div class="sec-head"><span class="no">No. 2</span><h2>The Work</h2></div>
+    <div class="cols">
+      <div class="entry"><h3>gated-dispatch</h3><p>Waits for a human yes before it acts. Standard library only. Public on GitHub.</p></div>
+      <div class="entry"><h3>context-router</h3><p>Packs what fits the budget. Shows its accounting. Reports what it left out.</p></div>
+    </div>
+    <p style="font-style:italic">Neither system is about the model. Both are about what surrounds it.</p>
+  </section>
+
+  <section id="essays">
+    <div class="sec-head"><span class="no">No. 3</span><h2>Essays — Stack Trace</h2></div>
+    <div class="drawbox">
+      <div class="card-title" id="cardTitle">Draw an essay</div>
+      <div class="card-line" id="cardLine">Three on the shelf. One at random.</div>
+      <div class="btns" style="justify-content:center">
+        <button class="btn" id="draw">Draw a card</button>
+        <a class="btn solid" id="readBtn" href="https://seshstack.com/essays" style="display:none">Read it →</a>
+      </div>
+    </div>
+    <a class="essay" href="https://seshstack.com/essays/nobody-has-to-conspire"><span class="t">Nobody Has to Conspire</span></a>
+    <a class="essay" href="https://seshstack.com/essays/fifteen-watts"><span class="t">Fifteen Watts</span></a>
+    <a class="essay" href="https://seshstack.com/essays/the-doer-is-a-story-the-system-tells"><span class="t">The Doer Is a Story the System Tells</span></a>
+    <p><a href="https://saurabhseshabhattar.substack.com">Read on Substack →</a></p>
+  </section>
+
+  <section id="about">
+    <div class="sec-head"><span class="no">No. 4</span><h2>About</h2></div>
+    <p>Previously: Google — supply chain, data centers, ML-ops. Caterpillar · PG&amp;E · Abbott — manufacturing and energy.</p>
+    <p style="font-style:italic">The industries changed. The failure modes rhymed.</p>
+    <p style="color:var(--muted)">The other shelves: films built as systems · electronic music, Bollywood underneath · complete runs, a manifest for everything.</p>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><span class="no">No. 5</span><h2>Correspondence</h2></div>
+    <p>Book the calendar that fits the matter:</p>
+    <div class="btns">
+      <a class="btn" href="https://calendar.notion.so/meet/sesh_b/personal">Book · Personal</a>
+      <a class="btn" href="https://calendar.app.google/prKAMTKyaLDG1Kz87">Book · Business</a>
+      <a class="btn" href="https://calendar.app.google/2kaV6d5my7VwL6kx7">Book · Career</a>
+    </div>
+    <form action="mailto:saurabh@strikeitrite.com" method="post" enctype="text/plain">
+      <label for="n">Name</label><input id="n" name="name" type="text">
+      <label for="e">Email</label><input id="e" name="email" type="email">
+      <label for="t">Topic</label>
+      <select id="t" name="topic"><option>Advisory</option><option>Consulting via Strike It Rite</option><option>Speaking</option><option>Other</option></select>
+      <label for="m">Message</label><textarea id="m" name="message" rows="4"></textarea>
+      <div class="btns"><button class="btn solid" type="submit">Compose the email →</button></div>
+    </form>
+  </section>
+
+  <div class="sources">
+    DRAWN FROM — Variant B: the ledger table is the site's own receipts corpus, read live from receipts.json and made sortable — the receipts practice, as an interface · the Bench's index-card discipline (his NotebookLM line, linked from /benchmarks) shapes the essay draw · token discipline at pattern level from Manavarya09/design-extract (design-layer candidate — drawn as pattern, tokenless, code not vendored; adoption rides the Wrapper Factory sitting) · the copy passed Nutlope/hallmark's finishing standard in spirit — short lines, no slop (the linter itself runs at the Factory's gate, not in this page).
+  </div>
+  <footer>seshstack · Set in serif, ruled by hand · No analytics. No tracking.</footer>
+</div>
+
+<script>
+(function(){
+  var fallback=[
+    {id:'R-0013',title:'The Doer Is a Story the System Tells returns live on the website — E3 re-publish, hash verified',outcome:'SHIPPED'},
+    {id:'R-0012',title:'Fifteen Watts returns live on the website — E2 re-publish, hash verified',outcome:'SHIPPED'},
+    {id:'R-0002',title:'gated-dispatch — public repo live',outcome:'SHIPPED'},
+    {id:'R-0001',title:'Knowledge-layer compile GREEN — tree v0.4.2',outcome:'VERIFIED'},
+    {id:'R-0008',title:'edge-rag — private repo staged',outcome:'STAGED'}];
+  var data=fallback, filter='ALL', sortK='id', sortDir=-1;
+  function render(){
+    var tb=document.getElementById('rows'); tb.innerHTML='';
+    data.filter(function(r){ return filter==='ALL'||r.outcome===filter; })
+      .sort(function(a,b){ var x=a[sortK],y=b[sortK]; return (x<y?-1:x>y?1:0)*sortDir; })
+      .forEach(function(r){
+        var tr=document.createElement('tr');
+        tr.innerHTML='<td class="id"></td><td></td><td class="out"></td>';
+        tr.children[0].textContent=r.id; tr.children[1].textContent=r.title; tr.children[2].textContent=r.outcome;
+        tb.appendChild(tr);
+      });
+  }
+  document.getElementById('filters').addEventListener('click', function(e){
+    if(e.target.tagName!=='BUTTON')return;
+    filter=e.target.getAttribute('data-f');
+    Array.prototype.forEach.call(this.children,function(c){ c.classList.toggle('on', c===e.target); });
+    render();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('th[data-k]'), function(th){
+    th.addEventListener('click', function(){
+      var k=th.getAttribute('data-k');
+      if(sortK===k) sortDir*=-1; else { sortK=k; sortDir=1; }
+      render();
+    });
+  });
+  render();
+  fetch('https://seshstack.com/receipts.json').then(function(r){return r.json();})
+    .then(function(j){ if(j.receipts&&j.receipts.length){ data=j.receipts; document.getElementById('livestate').textContent='Live read — seshstack.com/receipts.json'; render(); } })
+    .catch(function(){ document.getElementById('livestate').textContent='Cached copy — the live ledger did not answer'; });
+
+  var essays=[
+    {t:'Nobody Has to Conspire', d:'Jensen Huang, in the wrong section of the internet.', u:'https://seshstack.com/essays/nobody-has-to-conspire'},
+    {t:'Fifteen Watts', d:'A desk lamp draws more.', u:'https://seshstack.com/essays/fifteen-watts'},
+    {t:'The Doer Is a Story the System Tells', d:'Two rules. No intentions.', u:'https://seshstack.com/essays/the-doer-is-a-story-the-system-tells'}];
+  document.getElementById('draw').addEventListener('click', function(){
+    var e=essays[Math.floor(Math.random()*essays.length)];
+    document.getElementById('cardTitle').textContent=e.t;
+    document.getElementById('cardLine').textContent=e.d;
+    var rb=document.getElementById('readBtn'); rb.href=e.u; rb.style.display='inline-block';
+  });
+})();
+</script>
+</body>
+</html>
