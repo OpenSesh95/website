@@ -118,17 +118,13 @@
 
   <section id="contact">
     <div class="sec-head"><span class="no">No. 5</span><h2>Correspondence</h2></div>
-    <p>Book the calendar that fits the matter:</p>
-    <div class="btns">
-      <a class="btn" href="https://calendar.notion.so/meet/sesh_b/personal">Book · Personal</a>
-      <a class="btn" href="https://calendar.app.google/prKAMTKyaLDG1Kz87">Book · Business</a>
-      <a class="btn" href="https://calendar.app.google/2kaV6d5my7VwL6kx7">Book · Career</a>
-    </div>
-    <form action="mailto:saurabh@strikeitrite.com" method="post" enctype="text/plain">
+    <p>One form for everything:</p>
+    <form id="cform" action="mailto:sesh.saurabh@gmail.com" method="post" enctype="text/plain">
       <label for="n">Name</label><input id="n" name="name" type="text">
       <label for="e">Email</label><input id="e" name="email" type="email">
       <label for="t">Topic</label>
-      <select id="t" name="topic"><option>Advisory</option><option>Consulting via Strike It Rite</option><option>Speaking</option><option>Other</option></select>
+      <select id="t" name="topic"><option>Career</option><option>Business</option><option>Personal</option><option>Other</option></select>
+      <p style="font-family:var(--sans);font-size:12px;color:var(--muted);margin:8px 0 0">This goes to: <span id="dest" style="color:var(--accent)">sesh.saurabh@gmail.com</span></p>
       <label for="m">Message</label><textarea id="m" name="message" rows="4"></textarea>
       <div class="btns"><button class="btn solid" type="submit">Compose the email →</button></div>
     </form>
@@ -187,6 +183,16 @@
     document.getElementById('cardTitle').textContent=e.t;
     document.getElementById('cardLine').textContent=e.d;
     var rb=document.getElementById('readBtn'); rb.href=e.u; rb.style.display='inline-block';
+  });
+
+  // one form, topic-routed destination (owner ruling 2026-12-02)
+  var routes={ 'Career':'sesh.saurabh@gmail.com', 'Business':'saurabh@strikeitrite.com',
+               'Personal':'sesh.saurabh@gmail.com', 'Other':'sesh.saurabh@gmail.com' };
+  var topic=document.getElementById('t'), form=document.getElementById('cform');
+  topic.addEventListener('change', function(){
+    var d=routes[topic.value];
+    form.action='mailto:'+d;
+    document.getElementById('dest').textContent=d;
   });
 })();
 </script>
