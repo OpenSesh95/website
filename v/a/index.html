@@ -21,14 +21,11 @@
   @keyframes blink{50%{opacity:0}}
   h1{font-size:54px;line-height:1.02;margin:10px 0 12px;font-weight:800;letter-spacing:-.02em}
   h1 .thin{color:var(--muted);font-weight:300}
-  .lede{font-size:19px;color:var(--muted)}
   .oneline{font-size:17px;margin:6px 0}
   section{margin:52px 0}
-  .gate{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
-  .gate::before{content:"▸ gate ";color:var(--green)}
+  .secname{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}
   h2{font-size:28px;margin:8px 0 14px;letter-spacing:-.01em}
-  /* the console */
-  .console{background:#150a1c;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:var(--mono);font-size:13.5px}
+  .console{background:#150a1c;border:1px solid var(--line);border-radius:10px;padding:18px;font-family:var(--mono);font-size:13.5px;margin-top:16px}
   .console .row{display:flex;gap:10px;flex-wrap:wrap}
   .console input{flex:1;min-width:220px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:10px 12px;font-family:var(--mono);font-size:13.5px}
   .cbtn{font-family:var(--mono);font-size:13px;border:1px solid var(--accent);background:transparent;color:var(--accent);padding:10px 16px;border-radius:6px;cursor:pointer}
@@ -36,9 +33,8 @@
   .cbtn.yes{border-color:var(--green);color:var(--green)} .cbtn.no{border-color:var(--red);color:var(--red)}
   .log{margin-top:14px;white-space:pre-wrap;min-height:96px;color:var(--muted)}
   .log .ok{color:var(--green)} .log .bad{color:var(--red)} .log .cost{color:var(--accent)}
-  .gatebox{display:none;margin-top:12px;border:1px dashed var(--accent);border-radius:8px;padding:12px 14px}
-  .gatebox.open{display:block}
-  /* ticker */
+  .askbox{display:none;margin-top:12px;border:1px dashed var(--accent);border-radius:8px;padding:12px 14px}
+  .askbox.open{display:block}
   .ticker{border:1px solid var(--line);border-radius:8px;background:var(--bg2);overflow:hidden}
   .ticker .head{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);padding:8px 14px;border-bottom:1px solid var(--line);text-transform:uppercase;display:flex;justify-content:space-between}
   .tick{display:flex;gap:14px;padding:10px 14px;border-bottom:1px dashed #46235c;font-family:var(--mono);font-size:13px}
@@ -72,17 +68,40 @@
     <p class="oneline">I build approval-gated systems. I keep the receipts.</p>
   </header>
 
-  <section id="console-sec" style="margin-top:36px">
-    <div class="gate">00 · Try the gate</div>
-    <h2>gated-dispatch, running in this page</h2>
+  <section id="about">
+    <div class="secname">About</div>
+    <h2>Verizon, by day. The stack, by night.</h2>
+    <p class="oneline">Architecting enterprise data and network-analytics systems at Verizon.</p>
+    <p class="oneline">Previously: Google — supply chain, data centers, ML-ops.</p>
+    <p class="oneline">Caterpillar · PG&amp;E · Abbott — manufacturing and energy.</p>
+    <p class="oneline" style="color:var(--muted)">The industries changed. The failure modes rhymed.</p>
+    <p class="oneline" style="color:var(--muted)">Off the clock: films built as systems · complete runs, a manifest for everything.</p>
+  </section>
+
+  <section id="work">
+    <div class="secname">Work</div>
+    <h2>Two systems, one discipline</h2>
+    <div class="cards">
+      <div class="card"><h3>gated-dispatch</h3><p>Verify. Approve. Cost. One approved run at a time. Public on GitHub.</p></div>
+      <div class="card"><h3>context-router</h3><p>Packs what fits the budget. Shows its accounting. Reports what it left out.</p></div>
+      <div class="card"><h3>Commsverse</h3><p>A comms layer for AI agents. Typed messages. Brokered identity. A witness board.</p></div>
+      <div class="card"><h3>The Router Brain</h3><p>Routes each job to the right model. Meters what it spent.</p></div>
+    </div>
+    <div style="font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:18px;line-height:2.1">
+      <div>spaces-tooling — R-0005 · 30 commits · staged private</div>
+      <div>panel-dispatch — R-0006 · 13 commits · staged private</div>
+      <div>personal-automation — R-0007 · 21 commits · staged private</div>
+      <div>edge-rag — R-0008 · 15 commits · tests 11/11 · staged private</div>
+    </div>
     <div class="console">
+      <div style="margin-bottom:10px">gated-dispatch, running in this page — try it live:</div>
       <div class="row">
         <input id="prompt" type="text" value="Summarize the overnight build log" aria-label="A dispatch prompt">
         <button class="cbtn" id="run">Dispatch →</button>
       </div>
-      <div class="log" id="log">The gate defaults closed. Nothing runs until a person says yes.</div>
-      <div class="gatebox" id="gatebox">
-        <div>Checks passed. The gate is waiting.</div>
+      <div class="log" id="log">Nothing runs until a person says yes.</div>
+      <div class="askbox" id="askbox">
+        <div>Checks passed. Your call.</div>
         <div class="row" style="margin-top:10px">
           <button class="cbtn yes" id="yes">YES — run it</button>
           <button class="cbtn no" id="no">NO — record a rejection</button>
@@ -92,8 +111,16 @@
     <p style="color:var(--muted);font-size:14px">Approved, rejected, or failed — every run lands in the ledger below.</p>
   </section>
 
+  <section id="fabric">
+    <div class="secname">The Fabric</div>
+    <h2>One grid, mine.</h2>
+    <p class="oneline">A personal inference grid — my machines, my models, one private network.</p>
+    <p class="oneline">The projects above are pieces of it.</p>
+    <p class="oneline" style="color:var(--muted)">Private by default. The receipts are what's public.</p>
+  </section>
+
   <section id="receipts">
-    <div class="gate">01 · Receipts</div>
+    <div class="secname">Receipts</div>
     <h2>The ledger, live</h2>
     <div class="ticker">
       <div class="head"><span>Receipts — read live from seshstack.com/receipts.json</span><span id="tickstate">loading…</span></div>
@@ -101,43 +128,30 @@
     </div>
   </section>
 
-  <section id="currently">
-    <div class="gate">02 · Currently</div>
-    <h2>Verizon, by day. The stack, by night.</h2>
-    <p class="oneline">Architecting enterprise data and network-analytics systems at Verizon.</p>
-    <p class="oneline">Building in public — one checked, approved run at a time.</p>
-  </section>
-
-  <section id="work">
-    <div class="gate">03 · The work</div>
-    <h2>Two systems, one discipline</h2>
-    <div class="cards">
-      <div class="card"><h3>gated-dispatch</h3><p>Verify. Gate. Cost. One approved run at a time. Public on GitHub.</p></div>
-      <div class="card"><h3>context-router</h3><p>Packs what fits the budget. Shows its accounting. Reports what it left out.</p></div>
-    </div>
-    <p class="oneline" style="color:var(--muted)">A gate that defaults open is not a gate.</p>
-  </section>
-
   <section id="essays">
-    <div class="gate">04 · Essays</div>
-    <h2>Stack Trace</h2>
+    <div class="secname">Essays</div>
+    <h2>On the shelf</h2>
     <a class="essay" href="https://seshstack.com/essays/nobody-has-to-conspire"><span class="t">Nobody Has to Conspire</span></a>
     <a class="essay" href="https://seshstack.com/essays/fifteen-watts"><span class="t">Fifteen Watts</span></a>
     <a class="essay" href="https://seshstack.com/essays/the-doer-is-a-story-the-system-tells"><span class="t">The Doer Is a Story the System Tells</span></a>
-    <p><a href="https://saurabhseshabhattar.substack.com">Read on Substack →</a></p>
   </section>
 
-  <section id="about">
-    <div class="gate">05 · About</div>
-    <h2>Previously</h2>
-    <p class="oneline">Google — supply chain, data centers, ML-ops.</p>
-    <p class="oneline">Caterpillar · PG&amp;E · Abbott — manufacturing and energy.</p>
-    <p class="oneline">The industries changed. The failure modes rhymed.</p>
-    <p class="oneline" style="color:var(--muted)">Off the clock: films built as systems · electronic music, Bollywood underneath · complete runs, a manifest for everything.</p>
+  <section id="writing">
+    <div class="secname">Writing</div>
+    <h2>Stack Trace</h2>
+    <p class="oneline">Essays on systems, and the questions underneath them.</p>
+    <p><a href="https://saurabhseshabhattar.substack.com">Read on Substack →</a> · <a href="https://seshstack.com/writing">All writing →</a></p>
+  </section>
+
+  <section id="music">
+    <div class="secname">Music</div>
+    <h2>What plays here</h2>
+    <p class="oneline">Electronic music. Bollywood underneath it, lifelong.</p>
+    <p><a href="https://seshstack.com/music">The music shelf →</a></p>
   </section>
 
   <section id="contact">
-    <div class="gate">06 · Contact</div>
+    <div class="secname">Contact</div>
     <h2>One form for everything</h2>
     <form id="cform" action="mailto:sesh.saurabh@gmail.com" method="post" enctype="text/plain">
       <label for="n">Name</label><input class="f" id="n" name="name" type="text">
@@ -151,7 +165,7 @@
   </section>
 
   <div class="sources">
-    DRAWN FROM — Variant A: the gate console runs gated-dispatch's own behavior (verify → human gate → cost → ledger), from his public repo · the ledger reads live from the site's public receipts.json · component discipline at pattern level from meta/astryx (design-layer candidate — drawn as pattern, code not vendored; adoption rides the Wrapper Factory sitting) · gate mechanics at pattern level from Leonxlnx/taste-skill (reference only — do not vendor, per the register).
+    DRAWN FROM — Variant A: the console runs gated-dispatch's own behavior (verify → approval → cost → ledger), from his public repo · the ledger reads live from the site's public receipts.json · component discipline at pattern level from meta/astryx (design-layer candidate — drawn as pattern, code not vendored; adoption rides the Wrapper Factory sitting) · the approval-flow pattern from Leonxlnx/taste-skill (reference only — do not vendor, per the register).
   </div>
   <footer>seshstack · Aubergine Terminal, alive · No analytics. No tracking.</footer>
 </div>
@@ -181,22 +195,22 @@
     .then(function(j){ render((j.receipts||[]).slice().reverse(), true); })
     .catch(function(){ render(fallback, false); });
 
-  // the gate console — gated-dispatch behavior: verify, gate, cost, ledger
-  var log=document.getElementById('log'), gatebox=document.getElementById('gatebox'),
+  // the console — gated-dispatch behavior: verify, approval, cost, ledger
+  var log=document.getElementById('log'), askbox=document.getElementById('askbox'),
       run=document.getElementById('run'), n=0;
   function line(txt, cls){ var s=document.createElement('span'); if(cls)s.className=cls; s.textContent=txt+'\n'; log.appendChild(s); }
   run.addEventListener('click', function(){
     var p=document.getElementById('prompt').value.trim();
-    log.innerHTML=''; gatebox.classList.remove('open'); run.disabled=true;
+    log.innerHTML=''; askbox.classList.remove('open'); run.disabled=true;
     if(!p){ line('✗ refused early: an empty prompt is dead-lettered, reason recorded.','bad'); run.disabled=false; return; }
     line('▸ dispatch: "'+p+'"');
     var checks=['size within bounds','shape valid','required terms present','structure parses'];
-    checks.forEach(function(c,idx){ setTimeout(function(){ line('  ✓ check — '+c,'ok'); if(idx===checks.length-1){ gatebox.classList.add('open'); line('▸ the gate is waiting on a person.'); } }, 260*(idx+1)); });
+    checks.forEach(function(c,idx){ setTimeout(function(){ line('  ✓ check — '+c,'ok'); if(idx===checks.length-1){ askbox.classList.add('open'); line('▸ waiting on a person.'); } }, 260*(idx+1)); });
   });
   function settle(approved){
-    gatebox.classList.remove('open'); n++;
+    askbox.classList.remove('open'); n++;
     if(approved){ line('▸ approved by a person — running.','ok'); line('  cost: metered from the run itself, never estimated.','cost'); }
-    else { line('▸ rejected at the gate — recorded as a rejection, not waved through.','bad'); }
+    else { line('▸ rejected — recorded as a rejection, not waved through.','bad'); }
     line('▸ ledger entry #'+n+' written: '+(approved?'APPROVED':'REJECTED')+'. Failures stay in the ledger too.');
     run.disabled=false;
   }

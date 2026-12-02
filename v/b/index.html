@@ -69,7 +69,7 @@
   <p class="oneline">Building in public. Writing down what shipped.</p>
 
   <section id="receipts">
-    <div class="sec-head"><span class="no">No. 1</span><h2>The Receipts</h2></div>
+    <div class="sec-head"><h2>Receipts</h2></div>
     <div class="filters" id="filters">
       <button class="chip on" data-f="ALL">All</button>
       <button class="chip" data-f="SHIPPED">Shipped</button>
@@ -85,16 +85,32 @@
   </section>
 
   <section id="work">
-    <div class="sec-head"><span class="no">No. 2</span><h2>The Work</h2></div>
+    <div class="sec-head"><h2>Work</h2></div>
     <div class="cols">
       <div class="entry"><h3>gated-dispatch</h3><p>Waits for a human yes before it acts. Standard library only. Public on GitHub.</p></div>
       <div class="entry"><h3>context-router</h3><p>Packs what fits the budget. Shows its accounting. Reports what it left out.</p></div>
+      <div class="entry"><h3>Commsverse</h3><p>A comms layer for AI agents. Typed messages. Brokered identity. A witness board.</p></div>
+      <div class="entry"><h3>The Router Brain</h3><p>Routes each job to the right model. Meters what it spent.</p></div>
     </div>
-    <p style="font-style:italic">Neither system is about the model. Both are about what surrounds it.</p>
+    <p style="font-style:italic">None of them is about the model. All of them are about what surrounds it.</p>
+    <table class="ledger" style="margin-top:18px">
+      <tr><th>Ref</th><th>Repository</th><th>State</th></tr>
+      <tr><td class="id">R-0005</td><td>spaces-tooling — 30 commits</td><td class="out">Staged private</td></tr>
+      <tr><td class="id">R-0006</td><td>panel-dispatch — 13 commits</td><td class="out">Staged private</td></tr>
+      <tr><td class="id">R-0007</td><td>personal-automation — 21 commits</td><td class="out">Staged private</td></tr>
+      <tr><td class="id">R-0008</td><td>edge-rag — 15 commits · tests 11/11</td><td class="out">Staged private</td></tr>
+    </table>
+  </section>
+
+  <section id="fabric">
+    <div class="sec-head"><h2>The Fabric</h2></div>
+    <p>A personal inference grid — my machines, my models, one private network.</p>
+    <p>The projects above are pieces of it.</p>
+    <p style="font-style:italic;color:var(--muted)">Private by default. The receipts are what's public.</p>
   </section>
 
   <section id="essays">
-    <div class="sec-head"><span class="no">No. 3</span><h2>Essays — Stack Trace</h2></div>
+    <div class="sec-head"><h2>Essays</h2></div>
     <div class="drawbox">
       <div class="card-title" id="cardTitle">Draw an essay</div>
       <div class="card-line" id="cardLine">Three on the shelf. One at random.</div>
@@ -106,18 +122,29 @@
     <a class="essay" href="https://seshstack.com/essays/nobody-has-to-conspire"><span class="t">Nobody Has to Conspire</span></a>
     <a class="essay" href="https://seshstack.com/essays/fifteen-watts"><span class="t">Fifteen Watts</span></a>
     <a class="essay" href="https://seshstack.com/essays/the-doer-is-a-story-the-system-tells"><span class="t">The Doer Is a Story the System Tells</span></a>
-    <p><a href="https://saurabhseshabhattar.substack.com">Read on Substack →</a></p>
+  </section>
+
+  <section id="writing">
+    <div class="sec-head"><h2>Writing</h2></div>
+    <p>Stack Trace — essays on systems, and the questions underneath them.</p>
+    <p><a href="https://saurabhseshabhattar.substack.com">Read on Substack →</a> · <a href="https://seshstack.com/writing">All writing →</a></p>
+  </section>
+
+  <section id="music">
+    <div class="sec-head"><h2>Music</h2></div>
+    <p>Electronic music. Bollywood underneath it, lifelong.</p>
+    <p><a href="https://seshstack.com/music">The music shelf →</a></p>
   </section>
 
   <section id="about">
-    <div class="sec-head"><span class="no">No. 4</span><h2>About</h2></div>
+    <div class="sec-head"><h2>About</h2></div>
     <p>Previously: Google — supply chain, data centers, ML-ops. Caterpillar · PG&amp;E · Abbott — manufacturing and energy.</p>
     <p style="font-style:italic">The industries changed. The failure modes rhymed.</p>
     <p style="color:var(--muted)">The other shelves: films built as systems · electronic music, Bollywood underneath · complete runs, a manifest for everything.</p>
   </section>
 
   <section id="contact">
-    <div class="sec-head"><span class="no">No. 5</span><h2>Correspondence</h2></div>
+    <div class="sec-head"><h2>Contact</h2></div>
     <p>One form for everything:</p>
     <form id="cform" action="mailto:sesh.saurabh@gmail.com" method="post" enctype="text/plain">
       <label for="n">Name</label><input id="n" name="name" type="text">
@@ -131,7 +158,7 @@
   </section>
 
   <div class="sources">
-    DRAWN FROM — Variant B: the ledger table is the site's own receipts corpus, read live from receipts.json and made sortable — the receipts practice, as an interface · the Bench's index-card discipline (his NotebookLM line, linked from /benchmarks) shapes the essay draw · token discipline at pattern level from Manavarya09/design-extract (design-layer candidate — drawn as pattern, tokenless, code not vendored; adoption rides the Wrapper Factory sitting) · the copy passed Nutlope/hallmark's finishing standard in spirit — short lines, no slop (the linter itself runs at the Factory's gate, not in this page).
+    DRAWN FROM — Variant B: the ledger table is the site's own receipts corpus, read live from receipts.json and made sortable — the receipts practice, as an interface · the Bench's index-card discipline (his NotebookLM line, linked from /benchmarks) shapes the essay draw · token discipline at pattern level from Manavarya09/design-extract (design-layer candidate — drawn as pattern, tokenless, code not vendored; adoption rides the Wrapper Factory sitting) · the copy passed Nutlope/hallmark's finishing standard in spirit — short lines, no slop (the linter itself runs in the Factory's finishing pass, not in this page).
   </div>
   <footer>seshstack · Set in serif, ruled by hand · No analytics. No tracking.</footer>
 </div>
