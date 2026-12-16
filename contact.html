@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Sesh B</title>
+<meta name="description" content="Talk to Sesh B — enterprise data & AI architect. One form, one inbox.">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  /* Contact page — staged for the Dec 7 morning push. Follows the incumbent's
+     Aubergine Terminal tokens in /styles.css. Form inputs are 16px / 44px
+     (the friction audit's phone-first fix). Topic is a segmented control,
+     NOT a form field — the typed fields are 3: name, email, message. */
+  .topic-row { display: flex; gap: .5rem; flex-wrap: wrap; margin: .5rem 0 1rem; }
+  .topic-row button {
+    font: inherit; font-size: 1rem; min-height: 44px; padding: .6rem 1rem;
+    border-radius: 8px; border: 1px solid var(--aubergine);
+    background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .topic-row button[aria-pressed="true"] { background: var(--aubergine); color: #fff; }
+  .f {
+    width: 100%; box-sizing: border-box; font: inherit; font-size: 16px;
+    min-height: 44px; padding: 10px 12px; border-radius: 6px;
+    border: 1px solid var(--warm-neutral); margin-bottom: .75rem;
+  }
+  textarea.f { min-height: 120px; }
+  .send {
+    font: inherit; font-size: 1rem; min-height: 48px; padding: .7rem 1.4rem;
+    border: none; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer;
+  }
+  .dest { font-family: var(--font-mono); font-size: .9rem; color: var(--cool-neutral); }
+  .answers p { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<div class="window">
+<header>
+  <nav>
+    <a href="/">Home</a> · <a href="/about">About</a> · <a href="/work">Work</a> ·
+    <a href="/writing">Writing</a> · <a href="/essays">Essays</a> · <a href="/music">Music</a> ·
+    <a href="/movies">Movies</a> · <a href="/models">Models</a> · <a href="/benchmarks">Benchmarks</a> ·
+    <a href="/collecting">Collecting</a> · <a href="/contact">Contact</a>
+  </nav>
+</header>
+<main>
+  <h1>Talk to me</h1>
+  <p>Sesh B — Director, AI Products &amp; Technology Consulting at Strike It Rite. I build enterprise data systems and write about how they actually work.</p>
+  <p>Every message lands in one inbox I read. Fourteen public receipts on <a href="/receipts">the ledger</a> — the work is the trust line.</p>
+
+  <div class="answers">
+    <p><strong>What I do:</strong> data architecture that holds under operational load, AI systems that survive contact with production, supply chain data that agrees with what's on the shelf. Diagnosis first, design second, then the build.</p>
+  </div>
+
+  <form id="contact" action="#" method="get">
+    <p><strong>What is this about?</strong></p>
+    <div class="topic-row" role="group" aria-label="Topic">
+      <button type="button" data-topic="Career" aria-pressed="true">Career</button>
+      <button type="button" data-topic="Business" aria-pressed="false">Business</button>
+      <button type="button" data-topic="Personal" aria-pressed="false">Personal</button>
+      <button type="button" data-topic="Other" aria-pressed="false">Other</button>
+      <button type="button" data-topic="Confidential" aria-pressed="false">Confidential</button>
+    </div>
+    <label for="n">Your name</label>
+    <input class="f" id="n" name="name" type="text" autocomplete="name" required>
+    <label for="e">Your email</label>
+    <input class="f" id="e" name="email" type="email" autocomplete="email" required>
+    <label for="m">One line — what do you need?</label>
+    <textarea class="f" id="m" name="message" rows="4" required></textarea>
+    <p class="dest" id="dest">Goes to: sesh.saurabh@gmail.com</p>
+    <p id="conf-note" hidden>Confidential matters are request-only — there is no direct booking. Your message is marked confidential, and nothing is confirmed without his approval.</p>
+    <button class="send" type="submit">Send</button>
+  </form>
+</main>
+</div>
+<script>
+  /* Topic routing — his one-form ruling (Dec 2): Career → sesh.saurabh@gmail.com ·
+     Business → saurabh@strikeitrite.com · Personal → sesh.saurabh@gmail.com · Other → primary.
+     The form composes a mailto (zero machinery, no tracking, no token burn per contact). */
+  var dests = {
+    Career: "sesh.saurabh@gmail.com",
+    Business: "saurabh@strikeitrite.com",
+    Personal: "sesh.saurabh@gmail.com",
+    Other: "sesh.saurabh@gmail.com",
+    Confidential: "sesh.saurabh@gmail.com"
+  };
+  var topic = "Career";
+  var dest = document.getElementById("dest");
+  var confNote = document.getElementById("conf-note");
+  document.querySelectorAll(".topic-row button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".topic-row button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      topic = b.getAttribute("data-topic");
+      dest.textContent = "Goes to: " + dests[topic];
+      confNote.hidden = (topic !== "Confidential");
+    });
+  });
+  document.getElementById("contact").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("n").value.trim();
+    var email = document.getElementById("e").value.trim();
+    var msg = document.getElementById("m").value.trim();
+    var to = dests[topic];
+    var subject = encodeURIComponent("[" + topic + "] " + name + " via seshstack.com/contact");
+    var body = encodeURIComponent(msg + "\n\n— " + name + " (" + email + ")");
+    window.location.href = "mailto:" + to + "?subject=" + subject + "&body=" + body;
+  });
+</script>
+</body>
+</html>
