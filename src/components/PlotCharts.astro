@@ -1,0 +1,7 @@
+<div class="chart-card"><h2>{Astro.props.title}</h2><div class="plot" data-plot={Astro.props.kind} role="img" aria-label={Astro.props.label}></div></div>
+<script>
+import * as Plot from '@observablehq/plot';
+import chartData from '../data/charts.json';
+function render(){document.querySelectorAll('[data-plot]').forEach(el=>{const kind=el.dataset.plot;const data=chartData[kind].items.map(d=>({...d,name:d.label}));const plot=kind==='signals'?Plot.plot({width:Math.min(760,el.clientWidth||760),height:140,marginLeft:70,x:{domain:[0,11],ticks:[]},y:{axis:null},marks:[Plot.dot(data,{x:(d,i)=>i+1,y:1,r:12,fill:'var(--green)'}),Plot.text(data,{x:(d,i)=>i+1,y:1,text:(d,i)=>String(i+1),fill:'var(--bg)'})]}):Plot.plot({width:Math.min(760,el.clientWidth||760),height:Math.max(220,data.length*42+42),marginLeft:140,x:{domain:kind==='models'?[0,100]:[0,900],label:kind==='models'?'Seat fit (%)':'Portfolio scale ($M)'},y:{domain:data.map(d=>d.name),label:null},marks:[Plot.barX(data,{x:'value',y:'name',fill:'var(--green)',rx:5}),Plot.text(data,{x:'value',y:'name',text:d=>kind==='models'?`${d.value}%`:d.display,dx:8,textAnchor:'start',fill:'var(--text)'})]});el.replaceChildren(plot)})}
+render();window.addEventListener('resize',render,{passive:true});
+</script>

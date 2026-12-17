@@ -1,0 +1,5 @@
+{
+  "models": { "label": "Model seat fit", "items": [{"label":"Muse","value":91},{"label":"Claude","value":84},{"label":"Gemini","value":77},{"label":"OpenAI","value":73},{"label":"Grok","value":58}] },
+  "work": { "label": "Portfolio scale", "items": [{"label":"Fiber","value":850,"display":"$850M"},{"label":"Subsea / DC NPI","value":400,"display":"$400M"},{"label":"Procurement","value":100,"display":"$100M"}] },
+  "signals": { "label": "Daily reading slots", "items": [{"label":"Read 1","value":1},{"label":"Read 2","value":1},{"label":"Read 3","value":1},{"label":"Read 4","value":1},{"label":"Read 5","value":1},{"label":"Read 6","value":1},{"label":"Read 7","value":1},{"label":"Read 8","value":1},{"label":"Read 9","value":1},{"label":"Read 10","value":1}] }
+}

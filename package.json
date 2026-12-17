@@ -1,0 +1,25 @@
+{
+  "name": "seshstack-static",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "node --experimental-strip-types scripts/validate-content.mjs && astro build && node scripts/copy-dist.mjs",
+    "preview": "astro preview",
+    "check": "biome check src/data/schema.ts tests/smoke.spec.ts playwright.config.ts astro.config.mjs",
+    "test:smoke": "playwright test"
+  },
+  "dependencies": {
+    "@observablehq/plot": "0.6.19",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.5.2",
+    "tailwindcss": "4.3.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.0"
+  }
+}

@@ -1,0 +1,32 @@
+---
+import SiteLayout from '../components/SiteLayout.astro';
+import PlotCharts from '../components/PlotCharts.astro';
+import { pageSchema } from '../data/schema';
+export function getStaticPaths(){ const pages=import.meta.glob('../data/pages/*.json', { eager: true, import: 'default' }); return Object.entries(pages).map(([path,raw])=>({params:{slug:path.split('/').pop()?.replace('.json','') ?? ''},props:{page:pageSchema.parse(raw)}})); }
+const {page}=Astro.props;
+const slug=Astro.params.slug;
+let content=page.content;
+if(slug==='work') content=content.replace('<div class="section-head"><h2>Selected outcomes</h2>', '<div class="section-head"><h2>Selected outcomes</h2>').replace('<div class="metrics">','<div class="metrics" data-animated-metrics>').replace('<div class="grid "><article class="card"><div class="emoji">🚦</div>', '<label class="filter-label">Filter projects <input type="search" data-card-filter placeholder="Search project cards"></label><div class="grid " data-filter-grid><article class="card" data-filter-card><div class="emoji">🚦</div>').replaceAll('<article class="card"><div class="emoji">◌</div>', '<article class="card" data-filter-card><div class="emoji">◌</div>');
+if(slug==='music') content=content.replace('<div class="section-head"><h2>Playlist cards</h2></div><div class="grid ">','<div class="section-head"><h2>Playlist cards</h2></div><label class="filter-label">Filter playlists <input type="search" data-card-filter placeholder="Search platforms"></label><div class="grid " data-filter-grid>').replace(/<article class="card">/g,'<article class="card" data-filter-card>');
+if(slug==='signals') content=content.replace('<div class="stars" aria-label="Five stars">☆☆☆☆☆</div>', '<div class="rating" data-rating="signals"><p>Rate the dashboard experience</p><div role="radiogroup" aria-label="Rate signals page" class="stars">'+[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="false" aria-label="${i} star${i===1?'':'s'}" data-star="${i}">☆</button>`).join('')+'</div><span class="rating-status" aria-live="polite">Ratings are disabled here. Picks are rated in Chief of Staff chat and showcased here. This preview stays in your browser.</span></div>');
+if(slug==='movies') content=content.replace('<div class="section-head"><h2>Watch shelf</h2>', '<blockquote class="quote">Atmosphere is earned when the mechanism underneath it makes sense.</blockquote><div class="section-head"><h2>Watch shelf</h2>');
+if(slug==='signals') content=content.replace('<div class="section-head"><h2>Today’s surface</h2>', '<div class="metric"><strong>10</strong><span>reads every morning</span></div><div class="section-head"><h2>Today’s surface</h2>');
+if(slug==='index') content=content
+  .replace('<section class="hero">', '<section class="hero home-hero"><div class="terminal" aria-hidden="true"><div class="terminal-bar"><span></span><span></span><span></span><b>session.log</b></div><pre class="terminal-output"><span class="terminal-line"></span><i class="terminal-cursor"></i></pre></div>')
+  .replace('<h1>Make the signal usable.</h1>', '<h1 class="home-headline"><span data-typewriter="Make the signal usable">Make the signal usable</span><i class="headline-cursor" aria-hidden="true"></i></h1>')
+  .replace('<div class="section-head"><h2>Explore the system</h2>', '<section class="principle"><div class="section-head"><h2>Operating Principles</h2></div><p class="principle-intro">Make the signal timely, trustworthy, and owned before it drives a decision.</p><div class="principle-grid"><article class="principle-card"><span>01 · Sensing</span><h3>Notice what is changing</h3><p>Start with the operational signal and when it arrives.</p></article><article class="principle-card"><span>02 · Signal</span><h3>Make it usable</h3><p>Give the signal context, trust, and a clear owner.</p></article><article class="principle-card"><span>03 · Receipts</span><h3>Keep the decision legible</h3><p>Make the inputs and action traceable to the people who own them.</p></article><article class="principle-card"><span>04 · Outcomes</span><h3>Connect work to results</h3><p>Follow the decision through to the outcome it was meant to support.</p></article></div></section><div class="section-head"><h2>Explore the system</h2>');
+if(slug==='work') content=content.replace('<div class="section-head"><h2>Experience</h2>', '<div id="work-plot"></div><div class="section-head"><h2>Experience</h2>');
+---
+<SiteLayout title={page.title} description={page.description} current={slug} noindex={slug==='benchmarks'}>
+<Fragment set:html={content} />
+{slug==='index' && <script is:inline>
+const terminalSessions=['$ sense --source operations\nsignal: inventory.updated\nowner: planning / west','$ receipt --latest\ndecision: recorded\nowner: planning / west','$ outcome --trace\nservice: protected\nsource: decision'];
+const terminal=document.querySelector('.terminal-output'), terminalLine=terminal?.querySelector('.terminal-line');
+if(terminalLine && !matchMedia('(prefers-reduced-motion: reduce)').matches){let session=0,char=0,deleting=false;const type=()=>{const current=terminalSessions[session];terminalLine.textContent=current.slice(0,char);if(!deleting && char<current.length){char++;setTimeout(type,28)}else if(!deleting){deleting=true;setTimeout(type,1100)}else if(char>0){char--;setTimeout(type,6)}else{deleting=false;session=(session+1)%terminalSessions.length;setTimeout(type,220)}};type()}
+const headline=document.querySelector('[data-typewriter]');
+if(headline && !matchMedia('(prefers-reduced-motion: reduce)').matches){const text=headline.dataset.typewriter;headline.textContent='';let index=0;const typeHeadline=()=>{headline.textContent=text.slice(0,index);if(index<text.length){index++;setTimeout(typeHeadline,62)}};typeHeadline()}
+</script>}
+{slug==='models' && <PlotCharts title="Model seat fit · Observable Plot" kind="models" label="Model seat fit percentages" />}
+{slug==='work' && <PlotCharts title="Portfolio scale · Observable Plot" kind="work" label="Selected work portfolio metrics" />}
+{slug==='signals' && <PlotCharts title="Ten daily reading slots" kind="signals" label="Ten unfilled reading slots" />}
+</SiteLayout>

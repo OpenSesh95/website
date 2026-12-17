@@ -1,19 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://seshstack.com/</loc></url>
-  <url><loc>https://seshstack.com/about</loc></url>
-  <url><loc>https://seshstack.com/work</loc></url>
-  <url><loc>https://seshstack.com/writing</loc></url>
-  <url><loc>https://seshstack.com/links</loc></url>
-  <url><loc>https://seshstack.com/essays</loc></url>
-  <url><loc>https://seshstack.com/essays/nobody-has-to-conspire</loc></url>
-  <url><loc>https://seshstack.com/essays/fifteen-watts</loc></url>
-  <url><loc>https://seshstack.com/essays/the-doer-is-a-story-the-system-tells</loc></url>
-  <url><loc>https://seshstack.com/essays/the-thumbnail-and-the-4k</loc></url>
-  <url><loc>https://seshstack.com/movies</loc></url>
-  <url><loc>https://seshstack.com/music</loc></url>
-  <url><loc>https://seshstack.com/models</loc></url>
-  <url><loc>https://seshstack.com/benchmarks</loc></url>
-  <url><loc>https://seshstack.com/collecting</loc></url>
-  <url><loc>https://seshstack.com/colophon</loc></url>
+  <url><loc>https://seshstack.com/index.html</loc></url>
+  <url><loc>https://seshstack.com/about.html</loc></url>
+  <url><loc>https://seshstack.com/work.html</loc></url>
+  <url><loc>https://seshstack.com/writing.html</loc></url>
+  <url><loc>https://seshstack.com/signals.html</loc></url>
+  <url><loc>https://seshstack.com/music.html</loc></url>
+  <url><loc>https://seshstack.com/movies.html</loc></url>
+  <url><loc>https://seshstack.com/models.html</loc></url>
+  <url><loc>https://seshstack.com/taste.html</loc></url>
+  <url><loc>https://seshstack.com/contact.html</loc></url>
+  <url><loc>https://seshstack.com/essays.html</loc></url>
 </urlset>
