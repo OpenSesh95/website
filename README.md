@@ -10,6 +10,18 @@ Page copy lives in `src/data/pages/<page>.json`; site description and palette va
 
 Add a JSON page under `src/data/pages/`. The dynamic Astro route renders it as `<name>.html`; add a link to the shared navigation in `src/components/SiteLayout.astro` when it belongs in the main nav. Put reusable UI in `src/components/` and use it from the page route. Add interactive behavior only to the relevant Astro island/component.
 
+## Repository layout
+
+| Path | What it is |
+|---|---|
+| `src/` | Astro source: page data (`src/data/`), components, routes. Edit here. |
+| `public/` | Static assets copied into the build as is. |
+| `scripts/` | Content validation, build copy, local server. |
+| `tests/` | Playwright smoke test. |
+| Root `*.html`, `_astro/`, `essays/`, `assets/`, `v/` | The published build, committed so the current host can serve it from the repo root. Regenerate with `npm run build` and copy `site/` over these; never hand-edit them. |
+
+`v/a` and `v/b` are design previews, not linked from the main navigation.
+
 ## Build and deploy
 
 ```sh
